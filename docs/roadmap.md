@@ -1,0 +1,58 @@
+# DeliverMate · A9 路线图
+
+**An Evidence-Grounded Agent Skill for Requirement Tracking and Delivery Verification**
+
+> 老师改了要求，我这一份提交包到底还要改哪里？
+
+开发一套可安装的 Agent Skill，让用户看清哪些要求对自己生效、证据在哪里、手上的文件还缺什么。配套实验研究哪些改进有用、成本如何、什么时候应保留判断。
+
+[任务总览](https://github.com/ChenBalfour/DeliverMate/issues/1) · [里程碑](https://github.com/ChenBalfour/DeliverMate/milestones) · [课程要求](https://nlp-course-cuhksz.github.io/final-project.html#trackA) · [协作约定](../CONTRIBUTING.md)
+
+## 近期交付
+
+日期为 2026 年深圳时间。一个人推进时，先核实结果、准备海报与演示，再补全报告复现材料。盲评可独立进行。产品增强按下一节的依赖推进，无需赶在海报前全部完成。
+
+| 节点 | 要交付的成果 | 对应工作 |
+| --- | --- | --- |
+| 12 月 17 日 17:00 前 | 英文海报，标出基线、主要发现、失败案例和局限 | [版本时间线](https://github.com/ChenBalfour/DeliverMate/issues/6) · [人工抽检](https://github.com/ChenBalfour/DeliverMate/issues/8) · [复算主表](https://github.com/ChenBalfour/DeliverMate/issues/10) · [海报定稿](https://github.com/ChenBalfour/DeliverMate/issues/11) |
+| 12 月 18 日 | 四分钟展示，演示一个文件在工作目录中存在却漏打包的案例 | [离线演示](https://github.com/ChenBalfour/DeliverMate/issues/12) · [计时讲稿](https://github.com/ChenBalfour/DeliverMate/issues/11) |
+| 12 月 25 日 23:59 前 | 六页以内的英文报告正文、贡献与 AI 使用说明、可复现交付清单 | [题库复核](https://github.com/ChenBalfour/DeliverMate/issues/4) · [运行环境](https://github.com/ChenBalfour/DeliverMate/issues/5) · [报告与复现](https://github.com/ChenBalfour/DeliverMate/issues/13) |
+
+如果人评尚未完成，注明已复核的数量与样本选择方法。模型复评和程序打分分列。海报前优先使用已经核实的证据。
+
+## 产品路线
+
+沿用原生 `SKILL.md` 和 Python 脚本。Agent 阅读授权材料、理解适用对象、关联来源和解释冲突。脚本只对指定交付物验证可观察的事实。由用户决定是否修改和提交。
+
+| 顺序 | 产物 | 如何判断完成 |
+| --- | --- | --- |
+| 1 | [规则与出处](https://github.com/ChenBalfour/DeliverMate/issues/2) + [教师快照](https://github.com/ChenBalfour/DeliverMate/issues/9) | 一条规则有稳定 ID、范围、版本、原文位置和强制程度。更新教师原件时保留学生副本。 |
+| 2 | [变更追踪](https://github.com/ChenBalfour/DeliverMate/issues/14) | 能指出新增、修改、明确撤销和未确认的条款，保留未受影响的旧要求。缺历史时说明证据不足。 |
+| 3 | [文件与 ZIP](https://github.com/ChenBalfour/DeliverMate/issues/3) · [PDF](https://github.com/ChenBalfour/DeliverMate/issues/15) · [Notebook](https://github.com/ChenBalfour/DeliverMate/issues/16) | 检查准确路径、明确要求的尺寸、页数、章节、单元格或已保存输出。只读，不执行提交物。 |
+| 4 | [整改报告与安装包](https://github.com/ChenBalfour/DeliverMate/issues/17) | 指出必改、待确认、建议和不适用项，逐项给出来源、观察与复查方法。在干净目录试装。 |
+| 5 | [真实作业验收](https://github.com/ChenBalfour/DeliverMate/issues/18) | 用授权的本组材料检查一次，再在副本上模拟缺件、修复并复查。只记录脱敏结果，区分真实与模拟。 |
+
+**贯穿示例**　新公告只要求 B 班把 `predictions.csv` 放在 ZIP 根目录。文件在本地、包里没有时，B 班应收到重新打包建议。A 班不适用。班别未知时先问清。重新打包后，应以新 ZIP 为准复查。找到文件或标题只能证明它存在。
+
+## 研究问题与证据
+
+首轮记录见 [exp-001](https://github.com/ChenBalfour/DeliverMate/tree/a36206847b94b1d2609c4716a0af200a684ab32a/experiments/results/exp-001) 和 [运行覆盖](https://github.com/ChenBalfour/DeliverMate/issues/7)。下面是规划时的证据快照。后续脱敏材料的发布与复算由 [实验复算任务](https://github.com/ChenBalfour/DeliverMate/issues/10) 跟踪。
+
+| 问题 | 对照与现有证据 | 可以得出的结论 |
+| --- | --- | --- |
+| RQ1　加载 Skill 有帮助吗？ | 首轮 24 道留出题，每组各跑两次。Bare 18/48，V1 25/48，V2 19/48。三组工具相同。 | V1 在这组题上得分较高，配对区间包含零，优势仍不确定。 |
+| RQ2　增加操作指令能改善表现吗？ | [版本核对](https://github.com/ChenBalfour/DeliverMate/issues/6)区分冻结的 V1、V2 和后续评估驱动的改动。 | 样本中 V2 没超过 V1。还不能把变化归因于指令长度。 |
+| RQ3　检查器参数说明影响什么？ | 另取 20 道新合成题，固定 V2 指令。明确字段后，整题成功从 24/40 到 32/40，耗尽步数从 10 次到 0 次，平均 token 下降约 68%。 | 有最终答复时分别为 24/30 和 32/40，两者都是 80%，样本构成不同。最清晰的改善是更多任务能完成。 |
+| RQ4　哪些任务获益？ | 先按题面和已有分层做[离线探索](https://github.com/ChenBalfour/DeliverMate/issues/19)，再决定是否做[新配对实验](https://github.com/ChenBalfour/DeliverMate/issues/20)。 | “越复杂越有用”仍是假设。保留无收益与反例，避免把事后分组写成预先假设检验。 |
+
+**统计口径**　全样本整题成功率是主指标，未答复计失败。记录错放行、误阻塞、证据错误、失败类型、每题 token 和耗时。首请求加载增量已计入正常用量。以任务为配对单位保留两次重复。不同题池分别报告，复用对照不重复计数。
+
+**实验边界**　`pilot/` 的同名版本是早期原型。实验 V1/V2 是冻结指令条件，V3-A 仅指工具参数描述改动。完整 V3 产品包含后加的工作流，尚未经过相同评测。新题由项目助手合成，真实课程表现需单独验证。优先复用已完成的数据，另行确定预算后再做付费扩展。
+
+## 后续探索
+
+- [语义复核](https://github.com/ChenBalfour/DeliverMate/issues/21)只做带证据的建议，保留人工判断。
+- [第二个 Agent 或模型](https://github.com/ChenBalfour/DeliverMate/issues/22)一次只替换一个变量，记录安装和实际加载情况。
+- [企业迁移](https://github.com/ChenBalfour/DeliverMate/issues/23)用虚构客户批次和变更单验证流程能否复用。
+
+进度与认领以 [#1](https://github.com/ChenBalfour/DeliverMate/issues/1) 及各子任务为准。只共享可发布的脱敏证据，原始作业、快照、盲评映射、模型会话和凭据保留在本地。

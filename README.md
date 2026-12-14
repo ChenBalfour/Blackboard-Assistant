@@ -2,7 +2,7 @@
 
 **Check what you are about to submit against what was actually requested.**
 
-[中文说明](README.zh-CN.md) · [Working skill](skills/delivermate/SKILL.md) · [Design notes](docs/implementation.md) · [Contributing](CONTRIBUTING.md)
+[中文说明](README.zh-CN.md) · [Working skill](skills/delivermate/SKILL.md) · [Design notes](docs/implementation.md) · [Contributing](CONTRIBUTING.md) · [A9 roadmap (中文)](docs/roadmap.md)
 
 DeliverMate is a prototype agent skill for coursework and project handoffs. It grew out of a CUHK-Shenzhen NLP group project on Blackboard attachments. The team is investigating whether a reusable workflow helps an agent catch mistakes when requirements change.
 
