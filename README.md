@@ -25,7 +25,8 @@ Open [docs/workflow.html](docs/workflow.html) locally after cloning to try this 
 | [Attachment helpers](skills/delivermate/scripts) | Python routines check common download formats, track the latest instructor hash and preserve local edits |
 | [Agent workflow](skills/delivermate/SKILL.md) | Instructions for reading a brief, comparing updates and reporting evidence. The host agent supplies reasoning and authorized file or browser tools |
 | [Pilot](pilot/README.md) | Original V1 and V2 skill snapshots and shared notebook inputs |
-| Automated delivery checker, immutable revision history and held-out agent evaluation | Planned. See the [design](docs/implementation.md) |
+| [Delivery checker](skills/delivermate/scripts/check_delivery.py) | First-pass `file_exists` and `zip_entry` checks with rule scope and evidence, documented in [rules.md](skills/delivermate/references/rules.md) |
+| Immutable revision history and held-out agent evaluation | Planned. See the [design](docs/implementation.md) |
 
 ## Run the offline tests
 

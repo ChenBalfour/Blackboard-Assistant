@@ -31,6 +31,7 @@ python -m unittest discover -s tests -v
 | [原始 V1、V2 和示例材料](pilot/README.md) | 组员提供的原型快照，单独保留 |
 | [附件管理脚本](skills/delivermate/scripts) | 支持基本格式校验、哈希比对、保留本地编辑和重复同步 |
 | [开发版工作流](skills/delivermate/SKILL.md) | 通过 Agent 指令解读要求、分析冲突并核对交付证据 |
-| 历史原件快照、独立 ZIP 验收程序、正式盲评实验 | 待团队开发与验证 |
+| [交付检查器](skills/delivermate/scripts/check_delivery.py) | 按规则清单核对文件与 ZIP 条目，输出带证据的结论；规则与边界见 [rules.md](skills/delivermate/references/rules.md) |
+| 历史原件快照、正式盲评实验 | 待团队开发与验证 |
 
 离线测试覆盖 Python 脚本行为。网页演示与测试通过均不能代替正式 Agent 实验。仓库目前为私有，公开范围和许可证留待全组讨论。

@@ -4,7 +4,7 @@
 
 [打开离线演示](workflow.html) · [查看课程 A9 要求](https://nlp-course-cuhksz.github.io/final-project.html#trackA)
 
-原型快照见 [pilot](../pilot/README.md)，当前开发入口为 [skills/delivermate](../skills/delivermate/SKILL.md)。以下是基于 A9-pilot.zip 的设计建议。原型现有代码只负责附件校验与同步，具体的公告解读交给 Agent。新增模块尚未接入 Skill。演示首屏使用原型的三份 Notebook，其余情景为模拟。
+原型快照见 [pilot](../pilot/README.md)，当前开发入口为 [skills/delivermate](../skills/delivermate/SKILL.md)。以下是基于 A9-pilot.zip 的设计建议。原型现有代码只负责附件校验与同步，具体的公告解读交给 Agent。check_delivery.py 已实现并接入 Skill，其余新增模块尚未接入。演示首屏使用原型的三份 Notebook，其余情景为模拟。
 
 ## 1. 同一个 Skill，三个入口
 
@@ -87,7 +87,7 @@
 
 **汇总规则**　任何适用必交项已证实失败就列出阻塞项，同时保留其他不确定项。没有已证实失败但有未决必交项时，整体待核实。只有至少一项适用、全部适用必交项通过、要求范围也已核实，才写“本次检查范围内通过”。可选项不阻塞。不得声称已提交、成绩合格或人工评审一定通过。
 
-**建议的脚本接口**　以下是准备实现的命令说明，当前没有这些新脚本。
+**建议的脚本接口**　以下命令第一版已可用（支持 `file_exists` 与 `zip_entry`，字段与边界见 [rules.md](../skills/delivermate/references/rules.md)）；`record_revision.py` 等其余脚本尚未实现。
 
 ```text
 python scripts/check_delivery.py --rules .delivery/revisions/0002.json --scope section=B --target submission.zip

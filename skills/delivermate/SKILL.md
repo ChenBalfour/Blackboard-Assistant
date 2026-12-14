@@ -24,6 +24,14 @@ When comparing notebooks, align cells by stable ID where possible. Separate inst
 
 Check the exact ZIP, file or revision the user identified. Inspect the ZIP directory without executing its contents. A sibling file is evidence for a possible fix only. Respect any required root path or filename.
 
+When a machine-checkable rule list exists, run the checker for the requested target and scope instead of re-reading the archive by hand:
+
+```text
+python scripts/check_delivery.py --rules .delivery/revisions/0002.json --scope section=B --target submission.zip
+```
+
+A FAIL must name the rule and its evidence; an UNKNOWN must name the missing decision or the unreadable target. A checker PASS proves file presence only, never content quality.
+
 For each requirement return its source, observed evidence, status and next action if any.
 
 | Status | Use when |
