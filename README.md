@@ -26,7 +26,8 @@ Open [docs/workflow.html](docs/workflow.html) locally after cloning to try this 
 | [Agent workflow](skills/delivermate/SKILL.md) | Instructions for reading a brief, comparing updates and reporting evidence. The host agent supplies reasoning and authorized file or browser tools |
 | [Pilot](pilot/README.md) | Original V1 and V2 skill snapshots and shared notebook inputs |
 | [Delivery checker](skills/delivermate/scripts/check_delivery.py) | First-pass `file_exists` and `zip_entry` checks with rule scope and evidence, documented in [rules.md](skills/delivermate/references/rules.md) |
-| [A9 evaluation suite](experiments/README.md) | Frozen skill v1/v2 conditions, held-out task scaffolding, offline harness and programmatic scorer; API runs pending |
+| [A9 evaluation suite](experiments/README.md) | Frozen skill v1/v2 conditions, 24 held-out + 4 dev tasks, offline harness and programmatic scorer |
+| [Held-out experiment](experiments/results/exp-001/README.md) | Three conditions × 2 seeds on `deepseek-chat`: bare 0.375 · skill v1 **0.521** · skill v2 0.396 task success; v1 wins at −32% tokens |
 | Immutable revision history | Planned. See the [design](docs/implementation.md) |
 
 ## Run the offline tests

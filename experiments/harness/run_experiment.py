@@ -73,7 +73,8 @@ def aggregate(tag, seeds):
         aggregate_json[name] = row
         lines.append(
             f"| {name} | {row['seeds']} | {row['success_mean'] or '-'} | "
-            f"{row['success_min'] or '-'}–{row['success_max'] or '-'} | "
+            f"{round(row['success_min'], 3) if row['success_min'] is not None else '-'}–"
+            f"{round(row['success_max'], 3) if row['success_max'] is not None else '-'} | "
             f"{row['verdict_acc_mean'] or '-'} | {row['recall_mean'] or '-'} | "
             f"{row['prompt_tokens_mean'] or '-'} | {row['wall_seconds_mean'] or '-'} |")
     (base / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
