@@ -53,4 +53,12 @@ python experiments/harness/run_condition.py --condition v2 --tasks experiments/t
 python experiments/rubric/score.py --run experiments/runs/run-001-v2
 ```
 
-`runs/` is gitignored; commit the final `results/` tables only. The API key goes into the repository root `.env` (`DEEPSEEK_API_KEY=...`), which is gitignored.
+The whole experiment is one command (runs all three conditions, then scores and
+writes the comparison table; add `--stub` for the offline smoke test):
+
+```sh
+python experiments/harness/run_experiment.py --tasks experiments/tasks/heldout \
+    --tag exp-001 --model deepseek-chat
+```
+
+`runs/` is gitignored; commit the final `results/` tables only. The API key goes into the repository root `.env` (`DEEPSEEK_API_KEY=...`), which is gitignored and loaded by the harness automatically. The scorer itself is covered by `tests/test_scorer.py`.
