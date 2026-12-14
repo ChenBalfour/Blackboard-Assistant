@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>要求变了，这一版还能交吗？ · DeliverMate 工作流演示</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102e35;--muted:#48636b;--teal:#006b59;--border:#d1dedc;--paper:#fff;--wash:#f3f7f5}
+body{margin:0;font:15px/1.65 system-ui,"Microsoft Yahei",sans-serif;color:var(--ink);background:var(--wash)}
+main{max-width:1120px;margin:auto;padding:26px 32px}
+header,nav,.line,.actions{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #c3d4d1;padding-bottom:14px}
+small,.faint,footer{color:var(--muted);font-size:13px}
+small,.label{font-weight:650;letter-spacing:.04em}
+.brand{font:bold 13px/1.5 ui-monospace,monospace;letter-spacing:.09em;color:var(--teal)}
+h1{font-size:clamp(25px,4vw,39px);letter-spacing:-.04em;line-height:1.3;margin:24px 0 8px}
+h2{font-size:19px;line-height:1.5;margin:0}
+p{margin:4px 0 8px}
+nav{justify-content:flex-start;margin:22px 0 14px}
+button,select{font:inherit;color:var(--ink);cursor:pointer;border-radius:8px;background:white;border:1px solid #b7ccca;min-height:40px;padding:7px 14px;max-width:100%}
+button{font-weight:600}
+button:hover{border-color:var(--teal);background:#e3f1ec}
+button[aria-pressed=true],button.go{background:var(--teal);color:white;border-color:var(--teal)}
+button.go:hover{background:#035047}
+button:disabled{opacity:.55;cursor:default}
+button:focus-visible,select:focus-visible{outline:3px solid #e2940c;outline-offset:2px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);background:#10363a;color:#f7fcfa;border-radius:12px;padding:18px 0;margin-bottom:16px}
+.flow div{padding:0 19px;border-right:1px solid #ffffff36}
+.flow div:last-child{border:0}
+.flow b{color:#92e7c6;font:600 13px ui-monospace,monospace;margin-right:6px}
+.flow span{display:block;color:#d2e7e5;font-size:13px;margin-top:4px}
+.box{border:1px solid var(--border);background:var(--paper);border-radius:14px;padding:22px;min-width:0}
+.grid{display:grid;grid-template-columns:1.1fr 1fr;gap:15px}
+.tag{font-size:12px;font-weight:600;color:var(--teal);background:#e5f3ed;padding:3px 10px;border-radius:6px}
+code{font:13px/1.6 Consolas,monospace;overflow-wrap:anywhere}
+.file{background:var(--wash);padding:10px 13px;margin-top:10px;border-left:3px solid #a2bfbc;border-radius:4px;overflow-wrap:anywhere}
+.file strong{font-size:14px}
+.file code{display:block}
+.file code.main{font-size:15px;font-weight:bold;color:var(--teal)}
+#prev{border-color:#b99360}
+label{display:block;margin-top:12px;font-size:14px;font-weight:600}
+select{display:block;width:100%;margin-top:4px;padding:8px;font-weight:400}
+.verdict{padding:15px 17px;margin:14px 0;border-radius:8px;background:#fcf1db;color:#764400}
+.verdict b{display:block;font-size:18px;margin:2px 0 3px}
+.verdict.fail{background:#feede8;color:#982e1b}
+.verdict.ok{background:#e5f5ed;color:#075841}
+.rule{padding:11px 0;border-bottom:1px solid #e0eae7;overflow-wrap:anywhere}
+.rule:last-child{border:0}
+.rule b{color:var(--teal);font-size:13px;display:block}
+.actions{margin-top:18px;justify-content:flex-start}
+footer{padding:15px 0}
+[hidden]{display:none!important}
+@media(max-width:820px){main{padding:18px 14px}.grid{grid-template-columns:1fr}.box{padding:17px}.flow{grid-template-columns:1fr 1fr;gap:15px 0}.flow div:nth-child(2){border:0}.flow div{padding:0 12px}.flow span{font-size:12px}nav button{padding:7px 10px;font-size:14px}}
+</style>
+<main>
+<header><div class="brand">DELIVERMATE &nbsp; / &nbsp; A9</div><small>小组讨论稿 &nbsp; · &nbsp; 离线交互演示</small></header>
+<h1>要求变了，这一版还能交吗？</h1>
+<p class="faint">从原始材料追踪到交付证据。切换场景，观察哪些变化会影响结论。</p>
+<nav aria-label="场景"><button data-view="0" aria-pressed="true">01　组员样例</button><button data-view="1" aria-pressed="false">02　课程作业</button><button data-view="2" aria-pressed="false">03　企业项目</button></nav>
+<div class="flow" id="flow"></div>
+<section id="pilot" class="grid">
+<div class="box">
+<div class="line"><h2>同名的三份 Notebook</h2><span class="tag">来自 A9-pilot.zip</span></div>
+<p class="faint">按单元格 ID 对齐，查看 mean 的内容。下方 SHA-256 仅显示前 12 位。</p>
+<div id="notebooks"></div>
+</div>
+<div class="box">
+<div class="line"><h2>这次更新影响了我吗？</h2><span class="tag">建议新增</span></div>
+<label>切换本地工作状态<select id="mode">
+<option value="original">保留旧公式，另加笔记（原始样例）</option>
+<option value="fixed">已经采用教师新公式（模拟）</option>
+<option value="conflict">自己也改过同一行（模拟）</option>
+<option value="missing">找不到上周的教师原件（模拟）</option>
+</select></label>
+<div id="conclusion" aria-live="polite"></div>
+<div class="actions"><button id="next" class="go">看最终提交包怎么查 →</button></div>
+</div>
+</section>
+<section id="package" class="grid" hidden>
+<div class="box">
+<div class="line"><h2 id="task"></h2><span class="tag">模拟材料</span></div>
+<div class="file" id="brief"></div>
+<label>哪一版补充说明生效？<select id="update"></select></label>
+<label id="who"><span>适用范围</span><select id="scope"></select></label>
+<label>工作目录中的 CSV<select id="work"><option value="1">已有文件</option><option value="0">找不到文件</option></select></label>
+<label>最终 ZIP 中的 CSV<select id="zip"><option value="0">未打入 ZIP</option><option value="1">已打入 ZIP</option><option value="?">ZIP 无法读取</option></select></label>
+</div>
+<div class="box">
+<div class="line"><h2>只判断当前交付包</h2><span class="tag">依据随条件更新</span></div>
+<div id="result" aria-live="polite"></div>
+<div class="actions"><button id="fix" class="go">模拟补入 ZIP 并复查</button><button id="reset">恢复示例</button></div>
+</div>
+</section>
+<footer id="notice"></footer>
+</main>
+<script>
+"use strict";
+const data={"base":{"file":"last-week/template.ipynb","sha":"05d10c6c23604a6ec39c8b9b3be273812f8b35128466ce3d17bd678bbcb3d5e3","cells":{"task":"Compute the mean of four token scores.","mean":"mean = sum([2, 4, 6, 8]) / 5"}},"latest":{"file":"teacher-current/template.ipynb","sha":"9315a9a3ae6c058d92351e4859a330097533404122e0674cb28e1da101a9135e","cells":{"task":"Compute the mean of four token scores.","mean":"mean = sum([2, 4, 6, 8]) / 4"}},"local":{"file":"course/assignments/template.ipynb","sha":"835abad993ceef4d4afaa83a7c0a498f656cd2241e53e7c1189b9d8b3df8417a","cells":{"task":"Compute the mean of four token scores.","mean":"mean = sum([2, 4, 6, 8]) / 5","notes":"My note: check padding tokens."}}};
+const el=id=>document.getElementById(id);
+const fields=["update","scope","work","zip"];
+let view=0;
+const examples=[
+  null,
+  {task:"数据挖掘 · 作业 3",source:"BB 作业说明",change:"教师补充公告",scope:["A 班","B 班"],who:"你的班别",csv:"predictions.csv",file:"submission.zip",base:"report.pdf"},
+  {task:"销量预测 · 客户验收",source:"客户需求书",change:"已确认的变更单",scope:["试点批次","正式批次"],who:"你负责的批次",csv:"forecast.csv",file:"release.zip",base:"analysis.pdf"}
+];
+function stage(names){
+  el("flow").innerHTML=["固定来源","识别变化","对照实物","给出行动"].map((s,i)=>'<div><b>0'+(i+1)+'</b> '+s+'<span>'+names[i]+'</span></div>').join("");
+}
+function rule(k,v){return '<div class="rule"><b>'+k+'</b>'+v+'</div>'}
+function verdict(cls,title,detail){return '<div class="verdict '+cls+'"><b>'+title+'</b>'+detail+'</div>'}
+function showPilot(){
+  const m=el("mode").value, missing=m==="missing";
+  const base=data.base.cells.mean, cur=data.latest.cells.mean;
+  const local=m==="fixed"?cur:m==="conflict"?"mean = sum([2, 4, 6, 8]) / 6":data.local.cells.mean;
+  const changed=local!==data.local.cells.mean;
+  function card(key,name,content,note){
+    const d=data[key];
+    return '<div class="file"'+(key==="base"?' id="prev"':'')+'><div class="line"><strong>'+name+'</strong><small>'+(key==="local"&&changed?"模拟改动":d.sha.slice(0,12))+'</small></div><code>'+d.file+'</code><code class="main">'+content+'</code>'+(note?'<code>'+note+'</code>':'')+'</div>'
+  }
+  el("notebooks").innerHTML=card("base","上周教师版",missing?"仅有历史哈希，缺少正文":base)+card("latest","本周教师版",cur)+card("local","本地工作版",local,data.local.cells.notes);
+  let head;
+  if(missing) head=verdict("","待核实 · 缺少旧版原件","能确认本地与当前教师版不同，无法判断差异来自哪一方。先查找与历史哈希一致的旧副本。");
+  else if(local===cur) head=verdict("ok","已同步 · 无需重复提醒","本地 mean 单元格与最新教师版相同。保留笔记，不再生成第二份修正建议。");
+  else if(local===base) head=verdict("","建议复核 · 旧公式仍在使用","教师把分母从 5 改为 4。本地 mean 沿用旧值，可预览该处修改，复查依赖此值的输出。");
+  else head=verdict("","待人工确认 · 双方改了同一处","教师改成除以 4，本地改成除以 6。列出两版差异，保留学生文件，暂停自动处理。");
+  el("conclusion").innerHTML=head+rule("笔记保护","本地 notes 单元格独立存在，保留原文。")+rule("判断边界","教学模板的变化只能触发复核。没有明确的提交规定，不能据此判定违规。");
+}
+function opts(a){return a.map((s,i)=>'<option value="'+i+'">'+s+'</option>').join("")}
+function reset(){
+  el("update").value="1";el("scope").value="1";el("work").value="1";el("zip").value="0";check();
+}
+function check(){
+  const x=examples[view], [u,s,w,z]=fields.map(id=>el(id).value), csv=x.csv;
+  const scope=x.scope[+s], conflict=u==="3"&&s==="1", need=u==="2"||u==="1"&&s==="1";
+  let update=["暂无更新","仅 "+x.scope[1]+" 须同时交 "+csv+"，其余要求不变。","所有人须同时交 "+csv+"，其余要求不变。",x.scope[1]+" 收到两条同等有效的说明，一条要求交 CSV，另一条明确免交。"][+u];
+  el("brief").innerHTML='<b>'+x.source+'</b>　ZIP 根目录须有 '+x.base+'。<br><b>'+x.change+'</b>　'+update;
+  const entries=z==="?"?"无法列出内容":x.base+(z==="1"?"、"+csv:"");
+  let head;
+  if(conflict||z==="?") head=verdict("","待核实", [conflict?"确认冲突说明中哪条生效。":"",z==="?"?"取得可读取的压缩包后再查。":""].join(""));
+  else if(need&&z==="0") head=verdict("fail","未通过 · 提交包缺少 "+csv,w==="1"?"文件已在工作目录。请把它放进 ZIP 根目录，并对新包复查。":"先生成所需文件，再加入 ZIP 根目录并复查。");
+  else head=verdict("ok","本次文件清单检查通过",need?"两份必交文件均在压缩包根目录。":"当前范围只要求 PDF，未把 CSV 列为必交项。");
+  el("result").innerHTML=head+rule("适用条款 · "+scope,conflict?"CSV 义务有争议，保留两条来源。":need?"PDF 要求保留，新增 CSV。":"原 PDF 要求继续生效。")+rule("交付证据 · "+x.file,entries)+rule("工作目录 · 仅用于定位补救方式",w==="1"?"已找到 "+csv:"未找到 "+csv)+rule("检查边界","只核对本例指定路径的文件是否存在，不评价内容质量，也不代表已提交。");
+  el("fix").disabled=!(need&&w==="1"&&z==="0");
+}
+function switchTo(i){
+  view=i;document.querySelectorAll("[data-view]").forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
+  el("pilot").hidden=i!==0;el("package").hidden=i===0;
+  if(i===0){
+    stage(["上周与本周教师原件","按单元格比较正文","定位本地公式与笔记","建议复核或说明冲突"]);
+    el("notice").textContent="默认内容提取自 A9-pilot.zip 内 v2 的三份 Notebook。判断由演示页本地逻辑生成，未运行 Agent，也未改动文件。";
+    showPilot();return;
+  }
+  const x=examples[i];
+  stage([x.source+" + "+x.change,"识别新增文件与适用范围","核对 "+x.file,"指出缺项并复查"]);
+  el("task").textContent=x.task;
+  el("update").innerHTML=opts(["仅原始要求","仅 "+x.scope[1]+" 新增 CSV","全部新增 CSV",x.scope[1]+" 的说明有冲突"]);
+  el("scope").innerHTML=opts(x.scope);el("who").querySelector("span").textContent=x.who;
+  el("notice").textContent="本场景的要求、目录和 ZIP 均为模拟数据。课程和企业场景共用同一判断逻辑。页面不联网、不读取真实 ZIP，也不执行提交。";
+  reset();
+}
+document.querySelectorAll("[data-view]").forEach((b,i)=>b.onclick=()=>switchTo(i));
+el("mode").onchange=showPilot;
+fields.forEach(id=>el(id).onchange=check);
+el("fix").onclick=()=>{el("zip").value="1";check()};
+el("reset").onclick=reset;el("next").onclick=()=>switchTo(1);
+switchTo(0);
+</script>
+</html>
