@@ -50,6 +50,19 @@ Wall-clock: ~5 min wall across six parallel processes.
    and v2), wrong_verdict, wrong_status, missing_evidence, false_positive,
    trap_violation.
 
+## Secondary evidence: condition-blind LLM judge
+
+An 8-task sample per run was re-judged by `deepseek-chat` with the same model
+family but shown only the frozen expected findings and the agent's output
+(never the condition). Agreement with the programmatic scorer:
+[0.5, 0.5, 0.75] (bare, v1, v2; seed 0) and [0.625, 0.625, 0.625] (seed 1);
+details in [judge-summary.json](judge-summary.json). Disagreements are
+asymmetric: the judge is more lenient than the programmatic scorer, mostly
+accepting duplicated/redundant FAIL findings that the scorer counts as false
+positives (e.g. bare h01). The frozen programmatic numbers stand; the
+divergence is reported as-is, and a **human audit of the disagreement sample**
+is the recommended next step before trusting either signal.
+
 ## Reproduce
 
 ```sh
