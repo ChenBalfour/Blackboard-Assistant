@@ -53,16 +53,26 @@ python experiments/harness/run_condition.py --condition v2 --tasks experiments/t
 python experiments/rubric/score.py --run experiments/runs/run-001-v2
 ```
 
-The whole experiment is one command (runs all three conditions, then scores and
-writes the comparison table; add `--stub` for the offline smoke test):
+The whole experiment is one command (runs all three conditions over the given
+seeds, then scores and writes per-seed tables plus a cross-seed summary; add
+`--stub` for the offline smoke test):
 
 ```sh
 python experiments/harness/run_experiment.py --tasks experiments/tasks/heldout \
-    --tag exp-001 --model deepseek-chat
+    --tag exp-001 --model deepseek-chat --seeds 0 1
+```
+
+Secondary evidence: the condition-blind LLM judge samples a scored run and
+reports agreement with the programmatic scorer:
+
+```sh
+python experiments/rubric/judge.py --run experiments/runs/exp-001-s0-skill-v2 \
+    --sample 8 --model deepseek-chat
 ```
 
 `runs/` and `experiments/results/` are gitignored; commit the final experiment
 tables explicitly (`git add -f`) once the frozen runs exist. The API key goes
 into the repository root `.env` (`DEEPSEEK_API_KEY=...`), which is gitignored
 and loaded by the harness automatically. The scorer itself is covered by
-`tests/test_scorer.py`, and the task set is checked by `tasks/verify_tasks.py`.
+`tests/test_scorer.py`, the judge stub by `tests/test_judge.py`, and the task
+set is checked by `tasks/verify_tasks.py`.

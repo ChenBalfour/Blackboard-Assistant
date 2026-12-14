@@ -125,16 +125,19 @@ def build_workspace(task_dir: Path, target: str) -> Path:
 
 
 def call_api(model, messages, tools, seed, temperature):
-    """One chat-completions call against an OpenAI-compatible endpoint."""
+    """One chat-completions call against an OpenAI-compatible endpoint.
+
+    Pass tools=None for a plain text call (the tools keys are omitted)."""
     payload = {
         "model": model,
         "messages": messages,
-        "tools": tools,
-        "tool_choice": "auto",
         "response_format": {"type": "json_object"},
         "temperature": temperature,
         "stream": False,
     }
+    if tools:
+        payload["tools"] = tools
+        payload["tool_choice"] = "auto"
     if seed is not None:
         payload["seed"] = seed
     request = urllib.request.Request(
