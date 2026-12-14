@@ -20,6 +20,9 @@ submission/
 submissions/
 *.log
 
+# Frozen evaluation fixtures are synthetic; keep their ZIPs in git
+!experiments/tasks/**/*.zip
+
 # Development environments
 __pycache__/
 *.py[cod]

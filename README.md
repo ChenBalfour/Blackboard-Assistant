@@ -26,7 +26,8 @@ Open [docs/workflow.html](docs/workflow.html) locally after cloning to try this 
 | [Agent workflow](skills/delivermate/SKILL.md) | Instructions for reading a brief, comparing updates and reporting evidence. The host agent supplies reasoning and authorized file or browser tools |
 | [Pilot](pilot/README.md) | Original V1 and V2 skill snapshots and shared notebook inputs |
 | [Delivery checker](skills/delivermate/scripts/check_delivery.py) | First-pass `file_exists` and `zip_entry` checks with rule scope and evidence, documented in [rules.md](skills/delivermate/references/rules.md) |
-| Immutable revision history and held-out agent evaluation | Planned. See the [design](docs/implementation.md) |
+| [A9 evaluation suite](experiments/README.md) | Frozen skill v1/v2 conditions, held-out task scaffolding, offline harness and programmatic scorer; API runs pending |
+| Immutable revision history | Planned. See the [design](docs/implementation.md) |
 
 ## Run the offline tests
 
