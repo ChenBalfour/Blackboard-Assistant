@@ -164,6 +164,8 @@ def score_task(run_dir, task_id):
 def summarize(run_dir):
     scores = []
     for log_path in sorted(run_dir.glob("*.json")):
+        if not (ANSWERS / f"{log_path.stem}.json").exists():
+            continue  # summary.json and any other bookkeeping, not a task log
         scores.append(score_task(run_dir, log_path.stem))
     tokens = {"prompt": [], "completion": [], "wall": []}
     for item in scores:
@@ -174,6 +176,7 @@ def summarize(run_dir):
             tokens["wall"].append(item["wall_seconds"])
     n = len(scores)
     success = sum(1 for s in scores if s["success"])
+    parsed = [s for s in scores if s["verdict"] in VERDICTS]
     paired = sum(s["findings_paired"] for s in scores)
     expected = sum(s["findings_expected"] for s in scores)
     failure_counts = {}
@@ -183,7 +186,8 @@ def summarize(run_dir):
     return {
         "run": str(run_dir), "tasks": n, "succeeded": success,
         "success_rate": success / n if n else 0.0,
-        "verdict_correct": sum(1 for s in scores if s["verdict"] == s["expected_verdict"]) / n if n else 0.0,
+        "verdict_correct": (sum(1 for s in parsed if s["verdict"] == s["expected_verdict"])
+                            / len(parsed) if parsed else 0.0),
         "finding_recall": paired / expected if expected else 0.0,
         "false_positive_tasks": sum(1 for s in scores if s["false_positives"]),
         "trap_violation_tasks": sum(1 for s in scores if s["trap_violations"]),
@@ -201,19 +205,28 @@ def summarize(run_dir):
 def write_table(summaries, out_dir):
     rows = []
     order = {"bare": 0, "skill-v1": 1, "skill-v2": 2}
-    for summary in sorted(summaries, key=lambda s: order.get(Path(s["run"]).name, 9)):
+    sorted_summaries = sorted(summaries, key=lambda s: order.get(Path(s["run"]).name, 9))
+    bare_tokens = None
+    for summary in sorted_summaries:
+        if Path(summary["run"]).name.endswith("bare"):
+            bare_tokens = summary["cost"].get("mean_prompt_tokens")
+            break
+    for summary in sorted_summaries:
         cost = summary["cost"]
         condition = Path(summary["run"]).name
+        delta = None
+        if bare_tokens and cost.get("mean_prompt_tokens"):
+            delta = cost["mean_prompt_tokens"] - bare_tokens
         rows.append(
             f"| {condition} | {summary['tasks']} | {summary['success_rate']:.2f} | "
             f"{summary['verdict_correct']:.2f} | {summary['finding_recall']:.2f} | "
             f"{summary['false_positive_tasks']} | {summary['trap_violation_tasks']} | "
             f"{cost['mean_prompt_tokens'] or '-'} | {cost['mean_completion_tokens'] or '-'} | "
-            f"{cost['mean_wall_seconds'] or '-'} |"
+            f"{cost['mean_wall_seconds'] or '-'} | {round(delta, 1) if delta is not None else '-'} |"
         )
     header = ("| condition | tasks | success | verdict acc | finding recall | FP tasks | trap violations | "
-              "mean prompt tok | mean completion tok | mean wall (s) |\n"
-              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
+              "mean prompt tok | mean completion tok | mean wall (s) | skill load tok (delta vs bare) |\n"
+              "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     table = header + "\n" + "\n".join(rows) + "\n"
     (out_dir / "results.md").write_text("# Experiment results\n\n" + table, encoding="utf-8")
     return table
