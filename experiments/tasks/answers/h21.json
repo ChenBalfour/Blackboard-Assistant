@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "work",
         "predictions.csv"
       ],
       "requirement": "Provide predictions.csv as a separate file in the working directory, outside the ZIP (brief)",

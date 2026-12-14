@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "results/data.json"
       ],
       "requirement": "Submit results/data.json at the exact path results/data.json inside submission.zip (brief)",

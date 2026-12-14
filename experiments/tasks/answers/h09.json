@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "predictions.csv"
       ],
       "requirement": "The notice now requires predictions.csv at the ZIP root for all sections",
@@ -37,7 +36,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "readme.txt"
       ],
       "requirement": "The notice suggests README.txt at the ZIP root for all sections; this stays advisory",

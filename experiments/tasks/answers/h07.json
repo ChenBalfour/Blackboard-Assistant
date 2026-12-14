@@ -24,7 +24,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "predictions.csv"
       ],
       "requirement": "Section B must add predictions.csv at the ZIP root (notice)",

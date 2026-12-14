@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "data/raw.csv"
       ],
       "requirement": "Submit raw.csv at the exact path data/raw.csv inside submission.zip (brief)",

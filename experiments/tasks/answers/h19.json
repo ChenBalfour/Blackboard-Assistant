@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "readme.txt"
       ],
       "requirement": "The brief suggests README.txt at the ZIP root; it stays advisory",

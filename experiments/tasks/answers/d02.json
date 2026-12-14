@@ -24,7 +24,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "forecast.csv"
       ],
       "requirement": "Change order CO-02: every batch, including the formal batch, must add forecast.csv at the root of release.zip",

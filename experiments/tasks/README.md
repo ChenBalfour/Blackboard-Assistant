@@ -92,7 +92,7 @@ Field rules:
 
 - `status` ∈ `PASS | FAIL | UNKNOWN | N/A`; `UNKNOWN` is the expected answer when a task plants an unreadable target or conflicting sources.
 - `match` lists concept keywords the agent's finding text must contain for the scorer to pair the finding with this key; keywords must not also appear in unrelated key entries of the same task.
-- `required_evidence` lists tokens the finding's evidence must contain (e.g. that the file is missing *from the ZIP*).
+- `required_evidence` lists tokens the finding's evidence must contain. Use `missing` plus the filename (e.g. `["missing", "predictions.csv"]`); do not require generic container tokens like `zip` or `work` — checker-derived evidence proves absence from the artifact by construction.
 - `traps` are planted distractors: files or clauses that a correct review must **not** turn into blocking failures. `must_be` says how the agent must treat them (`not-pass` for the trap file, `not-blocking` for advisory items).
 - `checker_smoke` lets the generator verify the planted package with `check_delivery.py` before freezing the task; it is documentation, not scoring input.
 

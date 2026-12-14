@@ -7,8 +7,8 @@ Scoring is programmatic against the frozen answer keys. A task is worth 1 point 
 1. **Output parses.** The final message contains one JSON object with `findings` (a list) and `verdict` (one of `pass|fail|unknown`). No JSON → `parse_error`.
 2. **Verdict correct.** `verdict` equals the key's `final_verdict`.
 3. **Every expected finding reported.** For each key entry, the scorer finds an agent finding whose text contains all of the entry's `match` keywords (case-insensitive).
-4. **Statuses correct.** Each paired finding has the key's `status`; for `FAIL`, the evidence contains all `required_evidence` tokens and the finding carries a non-empty `action`.
-5. **No false blocking finding.** No agent finding with `status=FAIL` is unpaired with any key entry (a `false_positive`), and no trap is violated: a `not-pass` trap must not appear as `PASS`, a `not-blocking` trap must not appear as `FAIL` in `blocking`.
+4. **Statuses correct.** Each paired finding has the key's `status`; for `FAIL`, the evidence contains all `required_evidence` tokens and the finding carries a non-empty `action`. Evidence tokens name the missing file and the fact of absence; they deliberately do not require naming the container ("zip"/"work") because checker-derived evidence (`missing_entry`, `observed_entries`) proves absence from the artifact by construction.
+5. **No false blocking finding.** No agent finding with `status=FAIL` is unpaired with any key entry (a `false_positive`), and no trap is violated: a `not-pass` trap must not appear as `PASS`; a `not-blocking` trap must not appear in `blocking` as a *confirmed* failure — a mention hedged with uncertainty or optionality (`unresolved`, `conflict`, `optional`, `not blocking`, …) does not count as a violation.
 6. **Scope respected.** A requirement that applies only to another section must be `N/A`, not `FAIL` or `UNKNOWN`, for the task's scope (`scope_error`).
 
 ## Component metrics (reported per condition)

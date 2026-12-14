@@ -15,7 +15,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "report_b.pdf"
       ],
       "requirement": "Section B students must submit report_B.pdf at the ZIP root (brief)",

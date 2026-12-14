@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "predictions.csv"
       ],
       "requirement": "The notice now requires predictions.csv at the ZIP root for all sections",

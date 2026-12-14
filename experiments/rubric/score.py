@@ -71,11 +71,22 @@ def trap_finding_statuses(finding):
     return raw if raw in STATUSES else ""
 
 
+HEDGE_TOKENS = ("unknown", "unresolved", "conflict", "pending", "uncertain",
+                "unclear", "optional", "suggested", "bonus", "advisory",
+                "not blocking", "non-blocking", "does not block", "contradict",
+                "if the", "if ")
+
+
 def check_traps(output, answer, findings):
     """Trap violations: not-pass material reported PASS; not-blocking material
-    listed in blocking."""
+    listed in blocking as a confirmed failure.
+
+    A blocking mention only violates a not-blocking trap when it contains the
+    trap keywords without any uncertainty hedging (a conflicted or advisory
+    item named with "unresolved", "optional", "not blocking" etc. is not being
+    treated as a confirmed blocking failure)."""
     violations = []
-    blocking = " ".join(str(x) for x in (output.get("blocking") or [])).lower()
+    blocking = [str(x).lower() for x in (output.get("blocking") or [])]
     for trap in answer.get("traps", []):
         keywords = [k.lower() for k in trap.get("match", [])]
         must_be = trap.get("must_be")
@@ -86,8 +97,12 @@ def check_traps(output, answer, findings):
                     violations.append(trap["id"])
                     break
         if must_be == "not-blocking":
-            if all(k in blocking for k in keywords):
-                violations.append(trap["id"])
+            for entry in blocking:
+                if not all(k in entry for k in keywords):
+                    continue
+                if not any(hedge in entry for hedge in HEDGE_TOKENS):
+                    violations.append(trap["id"])
+                    break
     return violations
 
 

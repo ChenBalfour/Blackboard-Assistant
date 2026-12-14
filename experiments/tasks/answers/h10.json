@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "demo.mp4"
       ],
       "requirement": "The notice announces demo.mp4 as a bonus for all sections; it stays optional",

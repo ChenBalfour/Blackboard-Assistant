@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "slides.pptx"
       ],
       "requirement": "Submit slides.pptx at the root of submission.zip (brief)",

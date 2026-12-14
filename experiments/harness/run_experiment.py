@@ -89,7 +89,7 @@ def main():
     parser.add_argument("--model", default=None)
     parser.add_argument("--seeds", type=int, nargs="+", default=[0, 1],
                         help="seed values; default: 0 1")
-    parser.add_argument("--max-steps", type=int, default=12)
+    parser.add_argument("--max-steps", type=int, default=20)
     parser.add_argument("--stub", action="store_true")
     parser.add_argument("--limit", type=int, default=None)
     parser.add_argument("--only", nargs="*", default=None)

@@ -24,7 +24,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "slides.pptx"
       ],
       "requirement": "Section A must add slides.pptx at the ZIP root (notice)",

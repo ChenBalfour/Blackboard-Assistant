@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "data.csv"
       ],
       "requirement": "Submit data.csv at the root of submission.zip (brief)",

@@ -22,7 +22,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "predictions.csv"
       ],
       "requirement": "The 2026-12-02 notice made predictions.csv optional for everyone, overriding the 2026-12-01 requirement; its absence is advisory",

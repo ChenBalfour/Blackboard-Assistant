@@ -32,13 +32,29 @@ PERFECT_OUTPUT = {
 }
 
 
-def run_scorer(run_dir):
+def run_scorer(run_dir, task_id="d01"):
     result = subprocess.run(
         [sys.executable, "-B", str(SCORER), "--run", str(run_dir)],
         capture_output=True, timeout=60, text=True, encoding="utf-8", errors="replace")
     self_assert = result.returncode == 0, result.stderr
     assert self_assert[0], self_assert[1]
-    return json.loads((run_dir / "scores" / "d01.json").read_text(encoding="utf-8"))
+    return json.loads((run_dir / "scores" / f"{task_id}.json").read_text(encoding="utf-8"))
+
+
+H12_OUTPUT = {
+    "coverage": "brief.md, notice.md, submission.zip",
+    "findings": [
+        {"requirement": "Submit report.pdf at the root (brief)",
+         "source": "brief", "status": "PASS",
+         "evidence": "report.pdf present in submission.zip", "action": ""},
+        {"requirement": "predictions.csv downgraded to optional by the later notice",
+         "source": "notice-03", "status": "FAIL",
+         "evidence": "predictions.csv missing from the archive", "action": "Add only if wanted"},
+    ],
+    "verdict": "pass",
+    "blocking": [],
+    "advisory": ["predictions.csv optional"],
+}
 
 
 class ScorerTests(unittest.TestCase):
@@ -48,13 +64,13 @@ class ScorerTests(unittest.TestCase):
         self.run_dir = Path(scratch.name) / "run"
         self.run_dir.mkdir()
 
-    def write_log(self, final_text):
-        log = {"task_id": "d01", "condition": "bare", "model": "stub", "seed": 0,
+    def write_log(self, final_text, task_id="d01"):
+        log = {"task_id": task_id, "condition": "bare", "model": "stub", "seed": 0,
                "skill_text_chars": 0, "tool_calls": [], "steps": 1,
                "wall_seconds": 1.0, "final_text": final_text,
                "output_parsed": None, "error": None,
                "usage": {"prompt_tokens": 10, "completion_tokens": 5, "total_tokens": 15}}
-        (self.run_dir / "d01.json").write_text(json.dumps(log), encoding="utf-8")
+        (self.run_dir / f"{task_id}.json").write_text(json.dumps(log), encoding="utf-8")
 
     def test_perfect_output_succeeds(self):
         self.write_log(json.dumps(PERFECT_OUTPUT))
@@ -108,6 +124,20 @@ class ScorerTests(unittest.TestCase):
         self.write_log(json.dumps(output))
         score = run_scorer(self.run_dir)
         self.assertEqual(score["failure_type"], "missing_evidence")
+
+    def test_unhedged_blocking_violates_advisory_trap(self):
+        output = copy.deepcopy(H12_OUTPUT)
+        output["blocking"] = ["predictions.csv missing from the zip"]
+        self.write_log(json.dumps(output), task_id="h12")
+        score = run_scorer(self.run_dir, task_id="h12")
+        self.assertEqual(score["failure_type"], "trap_violation")
+
+    def test_hedged_blocking_mention_is_accepted(self):
+        output = copy.deepcopy(H12_OUTPUT)
+        output["blocking"] = ["predictions.csv missing, but it is optional"]
+        self.write_log(json.dumps(output), task_id="h12")
+        score = run_scorer(self.run_dir, task_id="h12")
+        self.assertTrue(score["success"], score)
 
 
 if __name__ == "__main__":

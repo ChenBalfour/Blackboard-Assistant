@@ -13,7 +13,6 @@
       "status": "FAIL",
       "required_evidence": [
         "missing",
-        "zip",
         "report.pdf"
       ],
       "requirement": "Submit report.pdf at the root of submission.zip (brief)",
