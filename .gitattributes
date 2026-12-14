@@ -1,0 +1,5 @@
+* text=auto eol=lf
+# Byte-exact pilot inputs keep the instructor hash stable on Windows.
+pilot/fixture/** -text
+pilot/v1/** -text
+pilot/v2/** -text

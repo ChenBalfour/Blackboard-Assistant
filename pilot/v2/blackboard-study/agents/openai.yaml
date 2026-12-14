@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blackboard 课程学习助手"
+  short_description: "从港中深 Blackboard 整理课程附件、核实作业和考试安排，生成带出处的复习笔记"
+  default_prompt: "用 $blackboard-study 从 Blackboard 核实这门课的作业要求，并附上依据。"

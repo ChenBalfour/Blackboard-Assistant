@@ -1,0 +1,32 @@
+# Local credentials, sessions and student work
+.env
+.env.*
+*.env
+*.pem
+*.key
+*.pfx
+*.sqlite*
+*.db
+*.db-*
+*.zip
+.delivery/
+.bb-study*/
+.agents/
+.codex/
+downloads/
+private/
+runs/
+submission/
+submissions/
+*.log
+
+# Development environments
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv*/
+venv/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
