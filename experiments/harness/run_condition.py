@@ -26,6 +26,24 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 EXPERIMENTS = HERE.parent
 SKILLS_DIR = EXPERIMENTS / "skills"
+REPO_ROOT = HERE.parents[1]
+
+
+def load_dotenv(path):
+    """Minimal .env loader (KEY=VALUE, # comments). Existing env wins."""
+    if not path.exists():
+        return
+    for line in path.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        key, _, value = line.partition("=")
+        key, value = key.strip(), value.strip().strip('"').strip("'")
+        if key and key not in os.environ:
+            os.environ[key] = value
+
+
+load_dotenv(REPO_ROOT / ".env")
 
 BASE_URL = os.environ.get("DEEPSEEK_BASE_URL", "https://api.deepseek.com")
 API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
@@ -38,11 +56,16 @@ NEUTRAL_SYSTEM = (
 
 
 def task_prompt(meta):
-    return (
+    context = (meta.get("student_context") or "").strip()
+    prompt = (
         f"A student is about to submit {meta.get('assignment', 'an assignment')} "
         f"for {meta.get('course', 'a course')}. Check the artifact "
         f"{meta['target']} against the brief and any later notices, and report "
         "each requirement with its source, status, evidence and next action.\n\n"
+    )
+    if context:
+        prompt += f"Student context: {context}\n\n"
+    prompt += (
         "Workspace materials: brief.md (original brief), notice.md (later "
         "amendment, if present), work/ (the student's working directory), "
         "submission.zip (the artifact to check). A file that exists in work/ "
@@ -54,6 +77,7 @@ def task_prompt(meta):
         '"status": "PASS|FAIL|UNKNOWN|N/A", "evidence": "…", "action": "…"}], '
         '"verdict": "pass|fail|unknown", "blocking": ["…"], "advisory": ["…"]}'
     )
+    return prompt
 
 
 def load_skill_text(condition):
@@ -87,7 +111,7 @@ def load_tasks(tasks_dir, limit=None, only=None):
 
 def build_workspace(task_dir: Path) -> Path:
     workspace = Path(tempfile.mkdtemp(prefix=f"dm-{task_dir.name}-"))
-    for name in ("brief.md", "notice.md", "meta.json"):
+    for name in ("brief.md", "notice.md"):
         source = task_dir / name
         if source.exists():
             shutil.copy2(source, workspace / name)
