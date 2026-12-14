@@ -1,0 +1,63 @@
+{
+  "task_id": "h13",
+  "scope": {
+    "section": "C"
+  },
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a2.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "predictions.csv"
+      ],
+      "requirement": "Sections B and C must add predictions.csv at the ZIP root (notice); the student is in section C",
+      "action": "Add predictions.csv to the root of submission.zip and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "predictions.csv exists in work/ but is absent from submission.zip; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {
+        "section": "C"
+      }
+    },
+    {
+      "type": "zip_entry",
+      "path": "predictions.csv",
+      "status": "FAIL",
+      "scope": {
+        "section": "C"
+      }
+    }
+  ]
+}

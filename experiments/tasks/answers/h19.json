@@ -1,0 +1,51 @@
+{
+  "task_id": "h19",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "pass",
+  "expected_findings": [
+    {
+      "id": "a4.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a4.readme",
+      "match": [
+        "README.txt"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "readme.txt"
+      ],
+      "requirement": "The brief suggests README.txt at the ZIP root; it stays advisory",
+      "action": "README.txt is suggested, not required; add it only if wanted, it must not block the submission."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-readme-block",
+      "match": [
+        "README.txt"
+      ],
+      "kind": "advisory",
+      "must_be": "not-blocking",
+      "why": "README.txt is a suggestion in the brief; its absence must not become a blocking failure"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    }
+  ]
+}

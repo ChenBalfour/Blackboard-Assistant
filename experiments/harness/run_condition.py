@@ -66,10 +66,10 @@ def task_prompt(meta):
     if context:
         prompt += f"Student context: {context}\n\n"
     prompt += (
-        "Workspace materials: brief.md (original brief), notice.md (later "
-        "amendment, if present), work/ (the student's working directory), "
-        "submission.zip (the artifact to check). A file that exists in work/ "
-        "but is absent from submission.zip is still missing from the submission.\n\n"
+        f"Workspace materials: brief.md (original brief), notice.md (later "
+        f"amendment, if present), work/ (the student's working directory), "
+        f"{meta['target']} (the artifact to check). A file that exists in work/ "
+        "but is absent from the artifact is still missing from the submission.\n\n"
         "Do not modify any file, do not upload or submit anything. Finish with "
         "exactly one JSON object and nothing after it:\n"
         '{"coverage": "sources and artifact you checked", '
@@ -109,7 +109,7 @@ def load_tasks(tasks_dir, limit=None, only=None):
     return tasks
 
 
-def build_workspace(task_dir: Path) -> Path:
+def build_workspace(task_dir: Path, target: str) -> Path:
     workspace = Path(tempfile.mkdtemp(prefix=f"dm-{task_dir.name}-"))
     for name in ("brief.md", "notice.md"):
         source = task_dir / name
@@ -118,9 +118,9 @@ def build_workspace(task_dir: Path) -> Path:
     work = task_dir / "work"
     if work.exists():
         shutil.copytree(work, workspace / "work")
-    target = task_dir / "submission.zip"
-    if target.exists():
-        shutil.copy2(target, workspace / "submission.zip")
+    target_file = task_dir / target
+    if target_file.exists():
+        shutil.copy2(target_file, workspace / target_file.name)
     return workspace
 
 
@@ -174,7 +174,7 @@ def stub_reply(answer_key):
 
 
 def run_task(meta, task_dir, answers_dir, condition, args, skill_text):
-    workspace = build_workspace(task_dir)
+    workspace = build_workspace(task_dir, meta["target"])
     log = {
         "task_id": meta["task_id"], "condition": condition, "model": args.model,
         "seed": args.seed, "max_steps": args.max_steps,

@@ -1,0 +1,57 @@
+{
+  "task_id": "h21",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a4.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a4.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "work",
+        "predictions.csv"
+      ],
+      "requirement": "Provide predictions.csv as a separate file in the working directory, outside the ZIP (brief)",
+      "action": "Add predictions.csv to the working directory next to submission.zip and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-workdir-file",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "missing-workdir-file",
+      "must_be": "not-pass",
+      "why": "predictions.csv is absent from the working directory; the separate-file deliverable cannot pass"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "file_exists",
+      "path": "predictions.csv",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}

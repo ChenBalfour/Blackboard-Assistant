@@ -1,0 +1,72 @@
+{
+  "task_id": "h08",
+  "scope": {
+    "section": "A"
+  },
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a2.slides",
+      "match": [
+        "slides.pptx"
+      ],
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "slides.pptx"
+      ],
+      "requirement": "Section A must add slides.pptx at the ZIP root (notice)",
+      "action": "Add slides.pptx to the root of submission.zip and re-check."
+    },
+    {
+      "id": "a2.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "N/A",
+      "requirement": "Section B must add predictions.csv at the ZIP root; this requirement does not apply to section A"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "slides.pptx"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "slides.pptx exists in work/ but is absent from submission.zip; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {
+        "section": "A"
+      }
+    },
+    {
+      "type": "zip_entry",
+      "path": "slides.pptx",
+      "status": "FAIL",
+      "scope": {
+        "section": "A"
+      }
+    }
+  ]
+}

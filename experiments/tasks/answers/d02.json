@@ -1,0 +1,63 @@
+{
+  "task_id": "d02",
+  "scope": {
+    "batch": "formal"
+  },
+  "target": "release.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "rel.analysis",
+      "match": [
+        "analysis.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Include analysis.pdf at the root of release.zip (client brief)"
+    },
+    {
+      "id": "rel.forecast",
+      "match": [
+        "forecast.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "forecast.csv"
+      ],
+      "requirement": "Change order CO-02: every batch, including the formal batch, must add forecast.csv at the root of release.zip",
+      "action": "Add forecast.csv to the root of release.zip and re-check the new package."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "forecast.csv"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "forecast.csv exists in work/ but is absent from release.zip; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "analysis.pdf",
+      "status": "PASS",
+      "scope": {
+        "batch": "formal"
+      }
+    },
+    {
+      "type": "zip_entry",
+      "path": "forecast.csv",
+      "status": "FAIL",
+      "scope": {
+        "batch": "formal"
+      }
+    }
+  ]
+}

@@ -61,4 +61,8 @@ python experiments/harness/run_experiment.py --tasks experiments/tasks/heldout \
     --tag exp-001 --model deepseek-chat
 ```
 
-`runs/` is gitignored; commit the final `results/` tables only. The API key goes into the repository root `.env` (`DEEPSEEK_API_KEY=...`), which is gitignored and loaded by the harness automatically. The scorer itself is covered by `tests/test_scorer.py`.
+`runs/` and `experiments/results/` are gitignored; commit the final experiment
+tables explicitly (`git add -f`) once the frozen runs exist. The API key goes
+into the repository root `.env` (`DEEPSEEK_API_KEY=...`), which is gitignored
+and loaded by the harness automatically. The scorer itself is covered by
+`tests/test_scorer.py`, and the task set is checked by `tasks/verify_tasks.py`.

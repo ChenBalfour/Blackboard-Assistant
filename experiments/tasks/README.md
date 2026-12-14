@@ -31,9 +31,17 @@ heldout/<task-id>/
   "scope": {"section": "B"},
   "target": "submission.zip",
   "sources": ["brief.md", "notice.md"],
-  "difficulty": "easy"
+  "difficulty": "easy",
+  "student_context": "You are in section B of CSC5051 assignment A3."
 }
 ```
+
+`meta.json` fields:
+
+- `scope`: only the keys the agent may know. Keys the task intends to hide from the agent (for example the class in h20) are omitted; an empty object means the agent has no scope information.
+- `student_context`: one sentence stating the student's section, batch or role exactly as the agent should see it. The harness injects it into the task prompt. It must never reveal scope facts the task intends to hide (h20 names the course only, no class).
+- `target`: the artifact file the agent checks (`submission.zip` for course tasks, `release.zip` for Acme client deliveries).
+
 
 ## Answer-key schema (`answers/<task-id>.json`)
 

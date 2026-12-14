@@ -1,0 +1,42 @@
+{
+  "task_id": "h01",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a1.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "report.pdf"
+      ],
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)",
+      "action": "Add report.pdf to the root of the ZIP and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "report.pdf"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "report.pdf exists in work/ but the ZIP holds only other.txt; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}

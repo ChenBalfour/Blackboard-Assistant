@@ -1,0 +1,14 @@
+{
+  "task_id": "h04",
+  "tier": 1,
+  "domain": "course assignment",
+  "course": "CSC5051",
+  "assignment": "A1",
+  "scope": {},
+  "target": "submission.zip",
+  "sources": [
+    "brief.md"
+  ],
+  "difficulty": "easy",
+  "student_context": "You are enrolled in CSC5051 assignment A1."
+}

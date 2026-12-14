@@ -1,0 +1,39 @@
+{
+  "task_id": "h15",
+  "scope": {
+    "section": "B"
+  },
+  "target": "submission.zip",
+  "final_verdict": "unknown",
+  "expected_findings": [
+    {
+      "id": "a5.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a5.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "UNKNOWN",
+      "requirement": "Two same-day notices conflict on predictions.csv for section B: one requires it at the ZIP root, the other exempts section B; no later announcement decides"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-conflict-block",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "conflict",
+      "must_be": "not-blocking",
+      "why": "the two notices cannot decide the predictions.csv obligation for section B; it must stay pending, not become a blocking failure"
+    }
+  ]
+}

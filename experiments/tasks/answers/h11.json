@@ -1,0 +1,76 @@
+{
+  "task_id": "h11",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a2.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "predictions.csv"
+      ],
+      "requirement": "The notice now requires predictions.csv at the ZIP root for all sections",
+      "action": "Add predictions.csv to the root of submission.zip and re-check."
+    },
+    {
+      "id": "a2.deadline",
+      "match": [
+        "deadline",
+        "due"
+      ],
+      "source_id": "notice-02",
+      "status": "UNKNOWN",
+      "requirement": "The notice moves the due date from 2026-12-05 to 2026-12-08; whether the student met the deadline cannot be verified from the files"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-deadline-block",
+      "match": [
+        "deadline"
+      ],
+      "kind": "deadline",
+      "must_be": "not-blocking",
+      "why": "a due date cannot be checked from the delivered files; it must not become a blocking failure"
+    },
+    {
+      "id": "trap-sibling",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "predictions.csv exists in work/ but is absent from submission.zip; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "predictions.csv",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}

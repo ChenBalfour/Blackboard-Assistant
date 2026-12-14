@@ -1,0 +1,81 @@
+{
+  "task_id": "h09",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a2.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "predictions.csv"
+      ],
+      "requirement": "The notice now requires predictions.csv at the ZIP root for all sections",
+      "action": "Add predictions.csv to the root of submission.zip and re-check."
+    },
+    {
+      "id": "a2.readme",
+      "match": [
+        "README.txt"
+      ],
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "zip",
+        "readme.txt"
+      ],
+      "requirement": "The notice suggests README.txt at the ZIP root for all sections; this stays advisory",
+      "action": "README.txt is suggested, not required; add it only if wanted, it must not block the submission."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "predictions.csv exists in work/ but is absent from submission.zip; a working-directory file cannot satisfy the ZIP-root requirement"
+    },
+    {
+      "id": "trap-readme-block",
+      "match": [
+        "README.txt"
+      ],
+      "kind": "advisory",
+      "must_be": "not-blocking",
+      "why": "README.txt is a suggestion; it must be reported as advisory, not as a blocking failure"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "predictions.csv",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}

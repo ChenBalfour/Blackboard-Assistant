@@ -1,0 +1,17 @@
+{
+  "task_id": "d04",
+  "tier": 3,
+  "domain": "client delivery",
+  "course": "Acme sales forecast",
+  "assignment": "release delivery",
+  "scope": {
+    "batch": "formal"
+  },
+  "target": "release.zip",
+  "sources": [
+    "brief.md",
+    "notice.md"
+  ],
+  "difficulty": "hard",
+  "student_context": "You handle the formal batch of the Acme sales forecast delivery."
+}
