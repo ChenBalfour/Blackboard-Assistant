@@ -6,6 +6,8 @@
 
 DeliverMate is an agent skill for requirement tracking and read-only delivery verification, built as the CUHK-Shenzhen NLP course A9 final project. An agent reads the authorised brief and later notices, records each obligation with its exact quotation, and checks one specific artifact (a ZIP, a file set, a PDF or a notebook). Python scripts verify only observable facts and never execute, edit or submit the work.
 
+[Track teacher versions, review deadlines and replay a simulated client amendment](skills/delivermate/references/source_tracking.md). These later features have separate offline tests and no agent-level score.
+
 ## A file can exist and still be missing
 
 A new notice asks Section B to include `predictions.csv` at the root of the ZIP. The file sits next to the ZIP, but the archive contains only `report.pdf`.

@@ -6,6 +6,8 @@
 
 DeliverMate 是港中深 NLP 课程 A9 小组项目：一个用于需求追踪与只读交付核验的 Agent Skill。Agent 阅读获准的作业说明与后续公告，把每条义务连同原文出处记录下来，再对某一具体交付物（ZIP、文件集、PDF 或 Notebook）核验。Python 脚本只验证可观察的事实，不执行、不修改、不提交作业。
 
+[教师原件追踪、公告时间核对与模拟客户变更](skills/delivermate/references/source_tracking.md)已提供离线回放。新增功能只做了脚本验证，没有纳入原有 Agent 成功率。
+
 ## 文件在本地，不等于已交进 ZIP
 
 新公告只要求 B 班把 `predictions.csv` 放在 ZIP 根目录。文件在 ZIP 旁边，但压缩包里只有 `report.pdf`。

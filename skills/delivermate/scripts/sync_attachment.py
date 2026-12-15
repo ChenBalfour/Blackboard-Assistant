@@ -12,7 +12,9 @@ from pathlib import Path
 from save_attachment import save, sha256, verify
 
 
-DB = ".bb-study.sqlite3"
+import teacher_versions as snapshots
+
+DB = snapshots.DB
 
 
 def read_history(root):
@@ -32,9 +34,16 @@ def course_path(root, relative):
     return path
 
 
-def sync(root, source, relative):
+def item_key(root, relative):
+    return os.path.normcase(str(course_path(root, relative).relative_to(root))).replace(os.sep, "/")
+
+
+def sync(root, source, relative, *, course=None, source_label=None):
+    root = root.resolve()
+    if (root / DB).is_symlink():
+        raise ValueError("Unexpected link in the course database path")
     target = course_path(root, relative)
-    item = os.path.normcase(str(target.relative_to(root))).replace(os.sep, "/")
+    item = item_key(root, relative)
     verify(source, target.suffix.lower())
     remote = sha256(source)
     root.mkdir(parents=True, exist_ok=True)
@@ -44,12 +53,16 @@ def sync(root, source, relative):
                      "(item TEXT PRIMARY KEY, teacher_sha256 TEXT NOT NULL, saved_path TEXT NOT NULL)")
         prev = conn.execute("SELECT teacher_sha256, saved_path FROM attachments WHERE item=?",
                             (item,)).fetchone()
+        extra = {}
+        if course is not None or source_label is not None:
+            ref = snapshots.record(conn, item, course, source_label, source, remote, prev[0] if prev else None)
+            extra["teacher_version"] = ref
         prior_path = course_path(root, prev[1]) if prev else target
         local = sha256(prior_path) if prior_path.exists() else None
         locally_changed = bool(prev and local and local != prev[0])
         if prev and remote == prev[0] and local is not None:
             status = "local_edits_preserved" if locally_changed else "unchanged"
-            return {"status": status, "path": str(prior_path), "teacher_sha256": remote}
+            return {"status": status, "path": str(prior_path), "teacher_sha256": remote, **extra}
 
         candidate = target
         occupied = candidate.exists() and sha256(candidate) != remote
@@ -73,7 +86,7 @@ def sync(root, source, relative):
             status = "added" if result["status"] == "saved" else "adopted_existing"
         return {"status": status, "path": str(candidate), "teacher_sha256": remote,
                 "local_edits_preserved": locally_changed,
-                "preserved_target": str(target) if occupied else None}
+                "preserved_target": str(target) if occupied else None, **extra}
 
 
 def main():
@@ -85,14 +98,29 @@ def main():
     write.add_argument("root", type=Path)
     write.add_argument("source", type=Path)
     write.add_argument("relative_target")
+    write.add_argument("--course", help="Opt in to snapshots with --source-label")
+    write.add_argument("--source-label", help="Stable course item title, never a signed URL")
+    for operation in ("versions", "compare"):
+        cmd = actions.add_parser(operation)
+        cmd.add_argument("root", type=Path)
+        cmd.add_argument("item")
+        if operation == "compare":
+            cmd.add_argument("prior", type=int)
+            cmd.add_argument("current", type=int)
+            cmd.add_argument("working", type=Path)
     args = parser.parse_args()
     root = args.root.resolve()
     try:
         if args.action == "history":
             result = read_history(root)
+        elif args.action == "versions":
+            result = snapshots.versions(root, item_key(root, args.item))
+        elif args.action == "compare":
+            result = snapshots.compare(root, item_key(root, args.item), args.prior, args.current, args.working)
         else:
-            result = sync(root, args.source, args.relative_target)
-    except (OSError, ValueError, RuntimeError, sqlite3.Error, zipfile.BadZipFile) as error:
+            result = sync(root, args.source, args.relative_target, course=args.course,
+                          source_label=args.source_label)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError, RuntimeError, sqlite3.Error, zipfile.BadZipFile) as error:
         print(json.dumps({"status": "error", "reason": str(error)}), file=sys.stderr)
         return 1
     print(json.dumps(result))

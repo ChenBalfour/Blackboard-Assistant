@@ -143,3 +143,11 @@ python experiments/followup/run.py transfer --variants typed-bare typed-v1 --wor
 ```
 
 To rebuild the original three conditions with a separate budget, see [exp-001](../results/exp-001/README.md). Its original runner lacks the new spending guard. The new run ledger total excludes the 4,137,902 previously consumed task tokens. This follow-up used 4,540,933 trial tokens, 192,732 first-request probe tokens and 119,099 additional judge tokens. Total **4,852,764**. The provider reported usage for all 2,031 requests.
+
+## Post-hoc sensitivity checks
+
+Run `python -B experiments/audit/robustness.py` on the released rows. On the 20 fresh tasks the two-repeat success count changed by −1 for one task, 0 for twelve, +1 for five and +2 for two. Removing any one task leaves a gain of 15.79 to 23.68 percentage points. Each task used fewer mean tokens with V3-A. For the 30 jointly completed pairs, mean token totals were 18,243 versus 10,514, conditional on the observed completion pattern.
+
+A two-sided label-swap calculation keeps both repeats of a task together and counts absolute differences at least as large as observed. Under within-task exchangeability, only eight nonzero task differences contribute, giving a discrete tail of 14/256 (0.05469). This exploratory check tests a different assumption from the planned 20,000-draw bootstrap. We retain both and avoid declaring population-level significance. The later typed Bare to typed V2 comparison has a much wider range of plausible effects than its point estimate suggests.
+
+[Offline preflight and future study design](../next/README.md) · No new online runs.

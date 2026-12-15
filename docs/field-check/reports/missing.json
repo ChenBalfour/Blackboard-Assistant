@@ -2,7 +2,7 @@
   "course": "CSC5051",
   "assignment": "A9-final-project",
   "target": "project-missing.zip",
-  "target_sha256": "ee6cfd9a18c56aebe5e774a8e7de873ee387fcf0df2ea7f31fab8184d927ff61",
+  "target_sha256": "d556623722dc474d3c1e3bfdb4a864c3fc8d25743abe23f06e93bc95f3801ee8",
   "previous_snapshot": null,
   "recorded_snapshot": null,
   "history_status": "read_only",
@@ -143,6 +143,7 @@
         "examples/zip_review/README.md",
         "experiments/README.md",
         "experiments/audit/README.md",
+        "experiments/next/README.md",
         "experiments/tasks/README.md",
         "pilot/README.md"
       ],

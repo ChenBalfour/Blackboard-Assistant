@@ -4,7 +4,7 @@
 
 项目 ` CSC5051 ` / ` A9-final-project `
 
-核验对象 ` project.zip ` · SHA-256 ` fa6e310efb22f2861b7755ce1ffdd3aa8d3bdcd5caabb83a120e036db0c6913f `
+核验对象 ` project.zip ` · SHA-256 ` cb4fe6e3cf72371ec9baa8bd1b861a1a09c2b9f0fd3af62f2cc01546ef007892 `
 
 适用范围 ` {} `
 
