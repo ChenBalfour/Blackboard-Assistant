@@ -1,0 +1,17 @@
+{
+  "task_id": "t18",
+  "final_verdict": "unknown",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t18.0",
+      "match": [
+        "notes.pdf"
+      ],
+      "status": "UNKNOWN",
+      "source_id": "brief",
+      "requirement": "Presence of notes.pdf at its specified location"
+    }
+  ],
+  "traps": []
+}

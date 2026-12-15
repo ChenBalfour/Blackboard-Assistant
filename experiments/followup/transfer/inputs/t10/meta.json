@@ -1,0 +1,10 @@
+{
+  "task_id": "t10",
+  "course": "Field study",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "",
+  "sources": [
+    "brief.md"
+  ]
+}

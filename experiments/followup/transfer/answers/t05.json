@@ -1,0 +1,26 @@
+{
+  "task_id": "t05",
+  "final_verdict": "pass",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t05.0",
+      "match": [
+        "schema.sql"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of schema.sql at its specified location"
+    },
+    {
+      "id": "t05.1",
+      "match": [
+        "query.sql"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of query.sql at its specified location"
+    }
+  ],
+  "traps": []
+}

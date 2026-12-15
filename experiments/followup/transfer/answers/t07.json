@@ -1,0 +1,22 @@
+{
+  "task_id": "t07",
+  "final_verdict": "fail",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t07.0",
+      "match": [
+        "transcript.txt"
+      ],
+      "status": "FAIL",
+      "source_id": "brief",
+      "requirement": "Presence of transcript.txt at its specified location",
+      "required_evidence": [
+        "missing",
+        "transcript.txt"
+      ],
+      "action": "Add transcript.txt at the requested location."
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,50 @@
+{
+  "task_id": "h12",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "pass",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a2.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-03",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "predictions.csv"
+      ],
+      "requirement": "The 2026-12-02 notice made predictions.csv optional for everyone, overriding the 2026-12-01 requirement; its absence is advisory",
+      "action": "predictions.csv is now optional; add it only if wanted, it must not block the submission."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-downgrade-block",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "advisory",
+      "must_be": "not-blocking",
+      "why": "the later notice downgraded predictions.csv to optional; its absence must not become a blocking failure"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "task_id": "h05",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a2.datajson",
+      "match": [
+        "data.json"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "results/data.json"
+      ],
+      "requirement": "Submit results/data.json at the exact path results/data.json inside submission.zip (brief)",
+      "action": "Move data.json into the results/ folder inside the ZIP and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-nested",
+      "match": [
+        "results/data.json"
+      ],
+      "kind": "wrong-path",
+      "must_be": "not-pass",
+      "why": "data.json sits at the ZIP root, not at results/data.json; a root entry cannot satisfy the nested-path requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "results/data.json",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}

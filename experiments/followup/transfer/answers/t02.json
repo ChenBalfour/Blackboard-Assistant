@@ -1,0 +1,17 @@
+{
+  "task_id": "t02",
+  "final_verdict": "pass",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t02.0",
+      "match": [
+        "figures/map.svg"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of figures/map.svg at its specified location"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,229 @@
+{
+  "course": "CSC5051",
+  "assignment": "A9-final-project",
+  "target": "project.zip",
+  "target_sha256": "fa6e310efb22f2861b7755ce1ffdd3aa8d3bdcd5caabb83a120e036db0c6913f",
+  "previous_snapshot": null,
+  "recorded_snapshot": null,
+  "history_status": "read_only",
+  "summary": {
+    "verdict": "pass",
+    "note": "\u672c\u6b21\u68c0\u67e5\u8303\u56f4\u5185\u901a\u8fc7\uff1b\u6e05\u5355\u8986\u76d6\u4e4b\u5916\u7684\u8981\u6c42\u4e0d\u5728\u672c\u7ed3\u8bba\u5185\u3002",
+    "scope": {},
+    "applicable_required": 13,
+    "passed_required": 13,
+    "blocking_failures": [],
+    "pending_required": [],
+    "advisory": []
+  },
+  "rules": [
+    {
+      "rule_id": "skill-md",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "skills/delivermate/SKILL.md",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short \u201dwhen not to use it\u201d section.",
+        "line": 22,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "skills/delivermate/SKILL.md"
+    },
+    {
+      "rule_id": "skill-scripts",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "skills/delivermate/scripts/review_project.py",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short \u201dwhen not to use it\u201d section.",
+        "line": 22,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "skills/delivermate/scripts/review_project.py"
+    },
+    {
+      "rule_id": "skill-examples",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "examples/zip_review/demo.py",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short \u201dwhen not to use it\u201d section.",
+        "line": 22,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "examples/zip_review/demo.py"
+    },
+    {
+      "rule_id": "eval-suite",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/tasks/README.md",
+      "evidence": {
+        "source_id": "site",
+        "location": "website Track A, A9 Deliver",
+        "quote": "the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short \"when not to use it\" section.",
+        "line": 17,
+        "sha256": "17adc1af7b7d3ec7c19e1afb0ea97b0548a12af746e839dc032b79237c8262fb"
+      },
+      "status": "PASS",
+      "matched": "experiments/tasks/README.md"
+    },
+    {
+      "rule_id": "eval-harness",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/harness/run_experiment.py",
+      "evidence": {
+        "source_id": "site",
+        "location": "website Track A, A9 Deliver",
+        "quote": "the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short \"when not to use it\" section.",
+        "line": 17,
+        "sha256": "17adc1af7b7d3ec7c19e1afb0ea97b0548a12af746e839dc032b79237c8262fb"
+      },
+      "status": "PASS",
+      "matched": "experiments/harness/run_experiment.py"
+    },
+    {
+      "rule_id": "eval-rubric",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/rubric/score.py",
+      "evidence": {
+        "source_id": "site",
+        "location": "website Track A, A9 Deliver",
+        "quote": "the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short \"when not to use it\" section.",
+        "line": 17,
+        "sha256": "17adc1af7b7d3ec7c19e1afb0ea97b0548a12af746e839dc032b79237c8262fb"
+      },
+      "status": "PASS",
+      "matched": "experiments/rubric/score.py"
+    },
+    {
+      "rule_id": "three-condition-table",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/results/exp-001/README.md",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short \u201dwhen not to use it\u201d section.",
+        "line": 22,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "experiments/results/exp-001/README.md"
+    },
+    {
+      "rule_id": "eval-held-out-split",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/tasks/answers/h01.json",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Evaluation inputs, or a script that downloads them, plus the frozen held-out split.",
+        "line": 13,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "experiments/tasks/answers/h01.json"
+    },
+    {
+      "rule_id": "eval-inputs",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/tasks/heldout/h01/submission.zip",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Evaluation inputs, or a script that downloads them, plus the frozen held-out split.",
+        "line": 13,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "experiments/tasks/heldout/h01/submission.zip"
+    },
+    {
+      "rule_id": "repo-readme",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "README.md",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Public GitHub repository with a README that states the question and the headline number.",
+        "line": 11,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "README.md"
+    },
+    {
+      "rule_id": "env-file",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "requirements.txt",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Environment file and exact model versions (checkpoint hashes or API model IDs and dates).",
+        "line": 12,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "requirements.txt"
+    },
+    {
+      "rule_id": "model-versions-record",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/audit/README.md",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Environment file and exact model versions (checkpoint hashes or API model IDs and dates).",
+        "line": 12,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "experiments/audit/README.md"
+    },
+    {
+      "rule_id": "reproduce-commands",
+      "change": "baseline",
+      "fields": [],
+      "strength": "required",
+      "path": "experiments/audit/README.md",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "\u2022 The commands that reproduce the main table, and the replay script for any trace-based\nmetric.",
+        "line": 14,
+        "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
+      },
+      "status": "PASS",
+      "matched": "experiments/audit/README.md"
+    }
+  ]
+}

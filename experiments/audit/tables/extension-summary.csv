@@ -1,0 +1,4 @@
+condition,n,successes,success_rate,correct_verdict,parsed,incorrect_clearance,incorrect_rejection,exhausted,mean_prompt,mean_completion,mean_tokens,mean_seconds,mean_steps,checker_runs,first_valid,checker_calls,rule_errors,repeated_requests,cache_hits,fail_successes,fail_count,pass_successes,pass_count,unknown_successes,unknown_count
+typed-bare,40,29,0.725,33,38,0,2,2,8461.225,921.925,9383.15,7.622,5.725,40,40,45,0,1,0,13,16,13,16,3,8
+typed-v1,40,30,0.75,36,40,0,2,0,7408.625,811.225,8219.85,5.449,3.525,40,39,41,1,0,0,10,16,14,16,6,8
+v3a,40,32,0.8,36,40,0,2,0,9594.075,887.35,10481.425,6.414,4.275,40,38,44,2,0,0,12,16,14,16,6,8

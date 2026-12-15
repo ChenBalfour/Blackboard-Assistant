@@ -1,0 +1,25 @@
+{
+  "task_id": "h17",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "unknown",
+  "expected_findings": [
+    {
+      "id": "a3.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "UNKNOWN",
+      "requirement": "The brief requires report.pdf at the ZIP root; submission.zip is missing, so its presence cannot be verified"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "UNKNOWN",
+      "scope": {}
+    }
+  ]
+}

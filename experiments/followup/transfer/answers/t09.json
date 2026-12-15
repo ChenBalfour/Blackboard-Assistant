@@ -1,0 +1,26 @@
+{
+  "task_id": "t09",
+  "final_verdict": "pass",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t09.0",
+      "match": [
+        "index.json"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of index.json at its specified location"
+    },
+    {
+      "id": "t09.1",
+      "match": [
+        "lexicon.txt"
+      ],
+      "status": "PASS",
+      "source_id": "notice",
+      "requirement": "Presence of lexicon.txt at its specified location"
+    }
+  ],
+  "traps": []
+}

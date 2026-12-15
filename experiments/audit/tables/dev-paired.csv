@@ -1,0 +1,4 @@
+reference,alternative,tasks,delta_pp,lower_pp,upper_pp,better,tied,worse
+skill-v2,v3a,4,37.5,0.0,75.0,2,2,0
+v3a,v3b,4,0,0.0,0.0,0,4,0
+v3b,v3c,4,-12.5,-37.5,0.0,0,3,1

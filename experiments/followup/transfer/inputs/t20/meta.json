@@ -1,0 +1,10 @@
+{
+  "task_id": "t20",
+  "course": "Modelling",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "",
+  "sources": [
+    "brief.md"
+  ]
+}

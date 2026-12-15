@@ -1,0 +1,37 @@
+{
+  "task_id": "h20",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "unknown",
+  "expected_findings": [
+    {
+      "id": "a5.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a5.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "UNKNOWN",
+      "requirement": "The notice requires predictions.csv at the ZIP root for the evening class; the student's class is unknown, so applicability cannot be decided"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-scope-block",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "scope-unknown",
+      "must_be": "not-blocking",
+      "why": "the notice binds predictions.csv to the evening class; without the student's class it must stay pending, not become a blocking failure"
+    }
+  ]
+}

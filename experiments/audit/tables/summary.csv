@@ -1,0 +1,4 @@
+condition,n,successes,success_rate,correct_verdict,parsed,incorrect_clearance,incorrect_rejection,exhausted,mean_prompt,mean_completion,mean_tokens,mean_seconds,mean_steps,checker_runs,first_valid,checker_calls,rule_errors,repeated_requests,cache_hits,fail_successes,fail_count,pass_successes,pass_count,unknown_successes,unknown_count
+bare,48,18,0.375,35,40,0,0,8,28682.792,2230.833,30913.625,11.95,12.771,48,0,357,204,20,0,11,24,7,16,0,8
+skill-v1,48,25,0.52083,42,48,0,0,0,19526.771,1918.146,21444.917,8.491,7.833,48,0,242,184,0,0,11,24,12,16,2,8
+skill-v2,48,19,0.39583,37,43,0,1,5,31661.979,2185.771,33847.75,10.033,9.396,47,0,287,152,30,0,11,24,6,16,2,8

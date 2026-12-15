@@ -1,0 +1,72 @@
+[
+  {
+    "run": "experiments/runs/exp-001-s0-bare",
+    "tasks": 24,
+    "succeeded": 8,
+    "success_rate": 0.3333333333333333,
+    "verdict_correct": 0.85,
+    "finding_recall": 0.7608695652173914,
+    "false_positive_tasks": 3,
+    "trap_violation_tasks": 4,
+    "failure_taxonomy": {
+      "false_positive": 2,
+      "trap_violation": 2,
+      "parse_error": 4,
+      "wrong_status": 4,
+      "wrong_verdict": 3,
+      "missing_evidence": 1
+    },
+    "cost": {
+      "mean_prompt_tokens": 28958.1,
+      "mean_completion_tokens": 2313.1,
+      "mean_wall_seconds": 12.2,
+      "total_wall_seconds": 292.7
+    }
+  },
+  {
+    "run": "experiments/runs/exp-001-s0-skill-v1",
+    "tasks": 24,
+    "succeeded": 12,
+    "success_rate": 0.5,
+    "verdict_correct": 0.875,
+    "finding_recall": 0.8913043478260869,
+    "false_positive_tasks": 3,
+    "trap_violation_tasks": 1,
+    "failure_taxonomy": {
+      "missing_evidence": 3,
+      "false_positive": 2,
+      "trap_violation": 1,
+      "wrong_status": 3,
+      "wrong_verdict": 3
+    },
+    "cost": {
+      "mean_prompt_tokens": 19098.4,
+      "mean_completion_tokens": 1887.5,
+      "mean_wall_seconds": 8.4,
+      "total_wall_seconds": 202.0
+    }
+  },
+  {
+    "run": "experiments/runs/exp-001-s0-skill-v2",
+    "tasks": 24,
+    "succeeded": 11,
+    "success_rate": 0.4583333333333333,
+    "verdict_correct": 0.9090909090909091,
+    "finding_recall": 0.8695652173913043,
+    "false_positive_tasks": 4,
+    "trap_violation_tasks": 1,
+    "failure_taxonomy": {
+      "false_positive": 3,
+      "wrong_status": 3,
+      "missing_evidence": 3,
+      "parse_error": 2,
+      "wrong_verdict": 2
+    },
+    "cost": {
+      "mean_prompt_tokens": 30524.3,
+      "mean_completion_tokens": 2118.8,
+      "mean_wall_seconds": 9.8,
+      "total_wall_seconds": 234.1
+    }
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "bare": {
+    "condition": "bare",
+    "seeds": 2,
+    "success_mean": 0.375,
+    "success_min": 0.3333333333333333,
+    "success_max": 0.4166666666666667,
+    "verdict_acc_mean": 0.875,
+    "recall_mean": 0.761,
+    "prompt_tokens_mean": 28682.8,
+    "wall_seconds_mean": 11.9
+  },
+  "skill-v1": {
+    "condition": "skill-v1",
+    "seeds": 2,
+    "success_mean": 0.521,
+    "success_min": 0.5,
+    "success_max": 0.5416666666666666,
+    "verdict_acc_mean": 0.875,
+    "recall_mean": 0.891,
+    "prompt_tokens_mean": 19526.8,
+    "wall_seconds_mean": 8.5
+  },
+  "skill-v2": {
+    "condition": "skill-v2",
+    "seeds": 2,
+    "success_mean": 0.396,
+    "success_min": 0.3333333333333333,
+    "success_max": 0.4583333333333333,
+    "verdict_acc_mean": 0.859,
+    "recall_mean": 0.815,
+    "prompt_tokens_mean": 31661.9,
+    "wall_seconds_mean": 10.1
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "target": "submission.zip",
+  "scope": {
+    "section": "B"
+  },
+  "workdir": "<demo>/work",
+  "rules": [
+    {
+      "rule_id": "a3.report",
+      "strength": "required",
+      "target": "submission.zip",
+      "revision": 1,
+      "deliverable": "submission_zip",
+      "source_id": "brief-01",
+      "status": "PASS",
+      "observed_entries": [
+        "report.pdf"
+      ]
+    },
+    {
+      "rule_id": "a3.predictions",
+      "strength": "required",
+      "target": "submission.zip",
+      "revision": 2,
+      "deliverable": "submission_zip",
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "observed_entries": [
+        "report.pdf"
+      ],
+      "missing_entry": "predictions.csv",
+      "action": "把 predictions.csv 加入压缩包后，再复查新包。"
+    }
+  ],
+  "summary": {
+    "verdict": "fail",
+    "note": "存在已证实的必交项缺失，见 blocking_failures；未决项见 pending_required。",
+    "scope": {
+      "section": "B"
+    },
+    "applicable_required": 2,
+    "passed_required": 1,
+    "blocking_failures": [
+      "a3.predictions"
+    ],
+    "pending_required": [],
+    "advisory": []
+  }
+}

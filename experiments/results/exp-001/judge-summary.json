@@ -1,0 +1,57 @@
+{
+  "exp-001-s0-bare": {
+    "sample": 8,
+    "agreement_rate": 0.5,
+    "disagreements": [
+      "h01",
+      "h02",
+      "h04",
+      "h05"
+    ]
+  },
+  "exp-001-s0-skill-v1": {
+    "sample": 8,
+    "agreement_rate": 0.5,
+    "disagreements": [
+      "h01",
+      "h02",
+      "h04",
+      "h05"
+    ]
+  },
+  "exp-001-s0-skill-v2": {
+    "sample": 8,
+    "agreement_rate": 0.75,
+    "disagreements": [
+      "h04",
+      "h05"
+    ]
+  },
+  "exp-001-s1-bare": {
+    "sample": 8,
+    "agreement_rate": 0.625,
+    "disagreements": [
+      "h01",
+      "h02",
+      "h04"
+    ]
+  },
+  "exp-001-s1-skill-v1": {
+    "sample": 8,
+    "agreement_rate": 0.625,
+    "disagreements": [
+      "h04",
+      "h05",
+      "h08"
+    ]
+  },
+  "exp-001-s1-skill-v2": {
+    "sample": 8,
+    "agreement_rate": 0.625,
+    "disagreements": [
+      "h01",
+      "h02",
+      "h04"
+    ]
+  }
+}

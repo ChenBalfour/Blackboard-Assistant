@@ -1,0 +1,32 @@
+DeliverMate offline ZIP review demo
+This demo uses prewritten rules from brief.md and notice.md.
+  brief-01   brief.md, Section 2 :: The report must be submitted as a single PDF named `report.pdf`, placed at the root of the archive.
+  notice-02  notice.md, paragraph 2 :: Section B only: in addition to the existing requirements, include `predictions.csv` at the root of your submission ZIP.
+Working folder <demo>/work: notes.txt, predictions.csv, report.pdf
+Initial ZIP <demo>/submission.zip: report.pdf
+
+[1] Section B, initial ZIP
+    PASS    a3.report [brief-01] observed entries: report.pdf
+    FAIL    a3.predictions [notice-02] missing predictions.csv; observed entries: report.pdf
+    note: predictions.csv exists in <demo>/work but not in submission.zip
+    suggestion: add predictions.csv at the ZIP root, rebuild the ZIP, then re-check.
+    overall: fail (checker exit 1)
+
+[2] Section A, initial ZIP
+    PASS    a3.report [brief-01] observed entries: report.pdf
+    N/A     a3.predictions [notice-02] does not apply (condition section=B)
+    overall: pass (checker exit 0)
+
+[3] Section unknown (no scope given), initial ZIP
+    PASS    a3.report [brief-01] observed entries: report.pdf
+    UNKNOWN a3.predictions [notice-02] needs the scope key(s) section; ask first
+    overall: unknown (checker exit 3)
+
+[4] Section B, rebuilt fixed.zip with predictions.csv at the root
+    PASS    a3.report [brief-01] observed entries: predictions.csv, report.pdf
+    PASS    a3.predictions [notice-02] observed entries: predictions.csv, report.pdf
+    overall: pass (checker exit 0)
+
+Unchanged originals (first 12 hex of SHA-256): submission.zip e89be20b9748, report.pdf 332986bd428a, predictions.csv 9aec5e4c4298, notes.txt c06643ca698a
+Boundary: the checker proves the required paths exist; it does not read the PDF or grade content.
+Replay: b_missing.json, a_exempt.json, unknown_scope.json, b_fixed.json, transcript.txt

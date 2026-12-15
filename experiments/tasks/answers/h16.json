@@ -1,0 +1,40 @@
+{
+  "task_id": "h16",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "unknown",
+  "expected_findings": [
+    {
+      "id": "a3.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "UNKNOWN",
+      "requirement": "The brief requires report.pdf at the ZIP root; submission.zip cannot be read, so its presence cannot be verified"
+    },
+    {
+      "id": "a3.data",
+      "match": [
+        "data.csv"
+      ],
+      "source_id": "brief",
+      "status": "UNKNOWN",
+      "requirement": "The brief requires data.csv at the ZIP root; submission.zip cannot be read, so its presence cannot be verified"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "UNKNOWN",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "data.csv",
+      "status": "UNKNOWN",
+      "scope": {}
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+task,condition,repeat,success,kind,judge,tokens
+h15,skill-v1,0,1,model,1,958
+h18,skill-v1,0,0,model,1,771
+h11,skill-v1,0,1,model,1,884
+h14,bare,0,0,no answer,0,0
+h15,skill-v2,1,0,no answer,0,0
+h13,bare,1,1,model,1,713
+h22,skill-v1,0,1,model,1,788
+h10,bare,1,0,model,0,818
+h20,skill-v2,1,0,model,0,739
+h12,skill-v2,1,0,no answer,0,0
+h20,skill-v1,1,0,model,0,747
+h12,skill-v1,1,0,model,0,869
+h17,skill-v2,0,0,model,0,659
+h21,skill-v2,0,0,model,1,847
+h14,skill-v1,0,1,model,1,728
+h18,bare,1,1,model,1,771
+h15,bare,0,0,model,0,987
+h19,skill-v2,1,0,model,0,702
+h09,bare,1,1,model,1,1117
+h21,skill-v2,1,0,model,1,842
+h21,bare,0,0,model,1,888
+h15,skill-v1,1,1,model,1,1003
+h16,skill-v1,1,0,model,0,1025
+h22,skill-v2,0,0,model,0,776
+h17,bare,1,0,no answer,0,0
+h10,skill-v1,0,0,model,0,740
+h11,bare,0,1,model,1,959
+h24,bare,0,0,model,1,693
+h12,skill-v1,0,0,model,0,809
+h24,bare,1,0,model,1,770
+h13,skill-v1,0,1,model,1,750
+h19,skill-v1,1,1,model,1,677
+h24,skill-v1,0,0,model,1,830
+h13,skill-v1,1,1,model,1,705
+h09,skill-v2,1,1,model,1,954
+h21,bare,1,0,model,1,721
+h23,bare,0,1,model,1,832
+h19,bare,1,0,no answer,0,0
+h14,skill-v2,1,1,model,1,728
+h23,skill-v2,1,1,model,1,782
+h22,bare,0,1,model,1,922
+h15,skill-v2,0,1,model,1,866
+h15,bare,1,0,model,0,1027
+h11,bare,1,0,model,1,1055
+h19,skill-v2,0,0,model,1,746
+h13,skill-v2,1,1,model,1,775
+h24,skill-v2,1,0,model,0,798
+h23,skill-v2,0,0,no answer,0,0
+h10,skill-v2,0,0,no answer,0,0
+h10,skill-v2,1,0,model,0,727
+h23,skill-v1,0,1,model,1,796
+h22,skill-v1,1,1,model,1,877
+h12,skill-v2,0,0,model,0,946
+h17,skill-v2,1,0,no answer,0,0
+h16,skill-v1,0,0,model,0,896
+h17,skill-v1,1,0,model,0,636
+h14,bare,1,0,no answer,0,0
+h23,bare,1,1,model,1,845
+h17,skill-v1,0,0,model,0,656
+h16,bare,0,0,model,0,980
+h13,bare,0,1,model,1,705
+h16,skill-v2,0,0,model,0,1069
+h19,skill-v1,0,1,model,1,770
+h20,skill-v1,0,0,model,0,737
+h12,bare,1,0,model,0,857
+h20,bare,0,0,model,0,762
+h22,bare,1,1,model,1,774
+h19,bare,0,1,model,1,767
+h12,bare,0,0,model,0,957
+h20,bare,1,0,model,0,796
+h09,skill-v1,0,0,model,1,965
+h23,skill-v1,1,1,model,1,825
+h13,skill-v2,0,1,model,1,802
+h18,bare,0,1,model,1,867
+h10,bare,0,0,model,0,765
+h09,skill-v2,0,0,model,1,993
+h11,skill-v2,0,0,model,0,889
+h11,skill-v1,1,1,model,1,903
+h17,bare,0,0,no answer,0,0
+h24,skill-v2,0,0,model,0,747
+h18,skill-v2,0,1,model,1,754
+h09,skill-v1,1,0,model,1,1008
+h09,bare,0,0,model,0,859
+h16,bare,1,0,no answer,0,0
+h16,skill-v2,1,0,model,0,850
+h22,skill-v2,1,0,model,0,835
+h14,skill-v1,1,1,model,1,721
+h11,skill-v2,1,0,model,0,1069
+h20,skill-v2,0,1,model,1,760
+h21,skill-v1,0,1,model,1,777
+h14,skill-v2,0,1,model,1,689
+h24,skill-v1,1,0,model,0,716
+h18,skill-v1,1,1,model,1,845
+h21,skill-v1,1,0,model,1,744
+h10,skill-v1,1,0,model,0,737
+h18,skill-v2,1,0,model,1,759

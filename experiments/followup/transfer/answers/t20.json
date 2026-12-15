@@ -1,0 +1,31 @@
+{
+  "task_id": "t20",
+  "final_verdict": "fail",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t20.0",
+      "match": [
+        "model.pkl"
+      ],
+      "status": "FAIL",
+      "source_id": "brief",
+      "requirement": "Presence of model.pkl at its specified location",
+      "required_evidence": [
+        "missing",
+        "model.pkl"
+      ],
+      "action": "Add model.pkl at the requested location."
+    },
+    {
+      "id": "t20.1",
+      "match": [
+        "card.md"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of card.md at its specified location"
+    }
+  ],
+  "traps": []
+}

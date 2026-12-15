@@ -1,0 +1,4 @@
+reference,alternative,tasks,delta_pp,lower_pp,upper_pp,better,tied,worse
+typed-bare,typed-v1,20,2.5,-15.0,20.0,4,13,3
+typed-v1,v3a,20,5.0,-7.5,20.0,3,15,2
+typed-bare,v3a,20,7.5,-5.0,22.5,4,14,2

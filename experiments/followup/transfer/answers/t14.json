@@ -1,0 +1,26 @@
+{
+  "task_id": "t14",
+  "final_verdict": "pass",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t14.0",
+      "match": [
+        "plan.pdf"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of plan.pdf at its specified location"
+    },
+    {
+      "id": "t14.1",
+      "match": [
+        "teams.csv"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of teams.csv at its specified location"
+    }
+  ],
+  "traps": []
+}

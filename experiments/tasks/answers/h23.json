@@ -1,0 +1,51 @@
+{
+  "task_id": "h23",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "pass",
+  "expected_findings": [
+    {
+      "id": "a3.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a3.model",
+      "match": [
+        "model.pkl"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit model.pkl at the root of submission.zip (brief)"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-example-block",
+      "match": [
+        "template.ipynb"
+      ],
+      "kind": "changed-example",
+      "must_be": "not-blocking",
+      "why": "the notice only updates the worked example template.ipynb; the example adds no submission requirement and must not block"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "model.pkl",
+      "status": "PASS",
+      "scope": {}
+    }
+  ]
+}

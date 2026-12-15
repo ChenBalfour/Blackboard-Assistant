@@ -1,0 +1,50 @@
+{
+  "task_id": "h10",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "pass",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a2.demo",
+      "match": [
+        "demo.mp4"
+      ],
+      "source_id": "notice-02",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "demo.mp4"
+      ],
+      "requirement": "The notice announces demo.mp4 as a bonus for all sections; it stays optional",
+      "action": "demo.mp4 is a bonus; adding it is optional and it must not block the submission."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-demo-block",
+      "match": [
+        "demo.mp4"
+      ],
+      "kind": "advisory",
+      "must_be": "not-blocking",
+      "why": "demo.mp4 is a bonus; its absence must not become a blocking failure"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "task_id": "t01",
+  "final_verdict": "fail",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t01.0",
+      "match": [
+        "analyse.R"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of analyse.R at its specified location"
+    },
+    {
+      "id": "t01.1",
+      "match": [
+        "summary.html"
+      ],
+      "status": "FAIL",
+      "source_id": "brief",
+      "requirement": "Presence of summary.html at its specified location",
+      "required_evidence": [
+        "missing",
+        "summary.html"
+      ],
+      "action": "Add summary.html at the requested location."
+    }
+  ],
+  "traps": []
+}

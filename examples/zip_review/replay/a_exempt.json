@@ -1,0 +1,43 @@
+{
+  "target": "submission.zip",
+  "scope": {
+    "section": "A"
+  },
+  "workdir": "<demo>/work",
+  "rules": [
+    {
+      "rule_id": "a3.report",
+      "strength": "required",
+      "target": "submission.zip",
+      "revision": 1,
+      "deliverable": "submission_zip",
+      "source_id": "brief-01",
+      "status": "PASS",
+      "observed_entries": [
+        "report.pdf"
+      ]
+    },
+    {
+      "rule_id": "a3.predictions",
+      "strength": "required",
+      "target": "submission.zip",
+      "revision": 2,
+      "deliverable": "submission_zip",
+      "source_id": "notice-02",
+      "status": "N/A",
+      "detail": "条件 {'section': 'B'} 与给定范围 {'section': 'A'} 不符"
+    }
+  ],
+  "summary": {
+    "verdict": "pass",
+    "note": "本次检查范围内通过；清单覆盖之外的要求不在本结论内。",
+    "scope": {
+      "section": "A"
+    },
+    "applicable_required": 1,
+    "passed_required": 1,
+    "blocking_failures": [],
+    "pending_required": [],
+    "advisory": []
+  }
+}

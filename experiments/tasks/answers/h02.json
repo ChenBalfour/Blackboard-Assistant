@@ -1,0 +1,56 @@
+{
+  "task_id": "h02",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a1.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a1.data",
+      "match": [
+        "data.csv"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "data.csv"
+      ],
+      "requirement": "Submit data.csv at the root of submission.zip (brief)",
+      "action": "Add data.csv to the root of the ZIP and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "data.csv"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "data.csv exists in work/ but is absent from submission.zip; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "data.csv",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}

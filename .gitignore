@@ -20,6 +20,13 @@ submission/
 submissions/
 *.log
 
+# Intermediate experiment artifacts; commit only final tables with git add -f
+experiments/results/
+
+# Frozen evaluation fixtures are synthetic; keep their ZIPs in git
+!experiments/tasks/**/*.zip
+!experiments/followup/transfer/inputs/**/*.zip
+
 # Development environments
 __pycache__/
 *.py[cod]

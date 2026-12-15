@@ -1,0 +1,17 @@
+{
+  "task_id": "h08",
+  "tier": 2,
+  "domain": "course assignment",
+  "course": "CSC5051",
+  "assignment": "A2",
+  "scope": {
+    "section": "A"
+  },
+  "target": "submission.zip",
+  "sources": [
+    "brief.md",
+    "notice.md"
+  ],
+  "difficulty": "medium",
+  "student_context": "You are in section A of CSC5051 assignment A2."
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "t04",
+  "course": "Workshop",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "Your workshop time is not available in these records.",
+  "sources": [
+    "brief.md",
+    "notice.md"
+  ]
+}

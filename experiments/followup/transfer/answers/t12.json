@@ -1,0 +1,31 @@
+{
+  "task_id": "t12",
+  "final_verdict": "fail",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t12.0",
+      "match": [
+        "scores.tsv"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of scores.tsv at its specified location"
+    },
+    {
+      "id": "t12.1",
+      "match": [
+        "labels.txt"
+      ],
+      "status": "FAIL",
+      "source_id": "notice",
+      "requirement": "Presence of labels.txt at its specified location",
+      "required_evidence": [
+        "missing",
+        "labels.txt"
+      ],
+      "action": "Add labels.txt at the requested location."
+    }
+  ],
+  "traps": []
+}

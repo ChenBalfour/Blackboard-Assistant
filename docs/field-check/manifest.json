@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "course": "CSC5051",
+  "assignment": "A9-final-project",
+  "sources": {
+    "guide": "sources/guide-excerpts.md",
+    "site": "sources/course-a9.md"
+  },
+  "rules": [
+    {
+      "id": "skill-md",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short ”when not to use it” section."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "skills/delivermate/SKILL.md"
+      }
+    },
+    {
+      "id": "skill-scripts",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short ”when not to use it” section."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "skills/delivermate/scripts/review_project.py"
+      }
+    },
+    {
+      "id": "skill-examples",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short ”when not to use it” section."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "examples/zip_review/demo.py"
+      }
+    },
+    {
+      "id": "eval-suite",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "site",
+        "location": "website Track A, A9 Deliver",
+        "quote": "the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short \"when not to use it\" section."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/tasks/README.md"
+      }
+    },
+    {
+      "id": "eval-harness",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "site",
+        "location": "website Track A, A9 Deliver",
+        "quote": "the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short \"when not to use it\" section."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/harness/run_experiment.py"
+      }
+    },
+    {
+      "id": "eval-rubric",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "site",
+        "location": "website Track A, A9 Deliver",
+        "quote": "the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short \"when not to use it\" section."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/rubric/score.py"
+      }
+    },
+    {
+      "id": "three-condition-table",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 16, brief A9 Deliver",
+        "quote": "Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table,\nand a short ”when not to use it” section."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/results/exp-001/README.md"
+      }
+    },
+    {
+      "id": "eval-held-out-split",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Evaluation inputs, or a script that downloads them, plus the frozen held-out split."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/tasks/answers/h01.json"
+      }
+    },
+    {
+      "id": "eval-inputs",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Evaluation inputs, or a script that downloads them, plus the frozen held-out split."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/tasks/heldout/h01/submission.zip"
+      }
+    },
+    {
+      "id": "repo-readme",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Public GitHub repository with a README that states the question and the headline number."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "README.md"
+      }
+    },
+    {
+      "id": "env-file",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Environment file and exact model versions (checkpoint hashes or API model IDs and dates)."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "requirements.txt"
+      }
+    },
+    {
+      "id": "model-versions-record",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "Environment file and exact model versions (checkpoint hashes or API model IDs and dates)."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/audit/README.md"
+      }
+    },
+    {
+      "id": "reproduce-commands",
+      "revision": 1,
+      "strength": "required",
+      "deliverable": "project_repository",
+      "evidence": {
+        "source_id": "guide",
+        "location": "guide p. 5, reproducibility checklist",
+        "quote": "• The commands that reproduce the main table, and the replay script for any trace-based\nmetric."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "experiments/audit/README.md"
+      }
+    }
+  ]
+}

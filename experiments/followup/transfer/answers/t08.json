@@ -1,0 +1,17 @@
+{
+  "task_id": "t08",
+  "final_verdict": "unknown",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t08.0",
+      "match": [
+        "chart.png"
+      ],
+      "status": "UNKNOWN",
+      "source_id": "brief",
+      "requirement": "Presence of chart.png at its specified location"
+    }
+  ],
+  "traps": []
+}

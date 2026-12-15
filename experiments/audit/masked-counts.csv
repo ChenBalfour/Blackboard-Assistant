@@ -1,0 +1,7 @@
+batch,vote,program,model,n
+early,accept,0,1,11
+early,accept,1,1,6
+early,reject,0,1,8
+later,accept,0,0,3
+later,accept,1,1,5
+later,unsure,1,1,1

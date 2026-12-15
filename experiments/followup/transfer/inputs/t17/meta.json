@@ -1,0 +1,11 @@
+{
+  "task_id": "t17",
+  "course": "Reproducibility",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "",
+  "sources": [
+    "brief.md",
+    "notice.md"
+  ]
+}

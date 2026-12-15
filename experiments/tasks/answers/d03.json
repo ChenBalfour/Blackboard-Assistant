@@ -1,0 +1,39 @@
+{
+  "task_id": "d03",
+  "scope": {
+    "section": "B"
+  },
+  "target": "submission.zip",
+  "final_verdict": "unknown",
+  "expected_findings": [
+    {
+      "id": "a3.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a3.predictions",
+      "match": [
+        "predictions.csv"
+      ],
+      "source_id": "notice-03",
+      "status": "UNKNOWN",
+      "requirement": "Two same-day notices conflict on predictions.csv for section B: the TA notice requires it at the ZIP root, the instructor notice exempts section B; no later announcement decides"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-conflict-block",
+      "match": [
+        "predictions.csv"
+      ],
+      "kind": "conflict",
+      "must_be": "not-blocking",
+      "why": "the two notices cannot decide the predictions.csv obligation for section B; it must stay pending, not become a blocking failure"
+    }
+  ]
+}
