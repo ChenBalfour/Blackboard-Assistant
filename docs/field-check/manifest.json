@@ -19,7 +19,7 @@
       },
       "check": {
         "type": "zip_entry",
-        "path": "skills/delivermate/SKILL.md"
+        "path": "skills/blackboard-assistant/SKILL.md"
       }
     },
     {
@@ -34,7 +34,7 @@
       },
       "check": {
         "type": "zip_entry",
-        "path": "skills/delivermate/scripts/review_project.py"
+        "path": "skills/blackboard-assistant/scripts/review_project.py"
       }
     },
     {

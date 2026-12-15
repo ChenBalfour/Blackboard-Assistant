@@ -2,7 +2,7 @@
   "course": "CSC5051",
   "assignment": "A9-final-project",
   "target": "project-missing.zip",
-  "target_sha256": "d556623722dc474d3c1e3bfdb4a864c3fc8d25743abe23f06e93bc95f3801ee8",
+  "target_sha256": "e94a1f877d119935dab307295c7f91fd00f614f183ea34492d75604d7c6c85c2",
   "previous_snapshot": null,
   "recorded_snapshot": null,
   "history_status": "read_only",
@@ -25,7 +25,7 @@
       "change": "baseline",
       "fields": [],
       "strength": "required",
-      "path": "skills/delivermate/SKILL.md",
+      "path": "skills/blackboard-assistant/SKILL.md",
       "evidence": {
         "source_id": "guide",
         "location": "guide p. 16, brief A9 Deliver",
@@ -34,12 +34,12 @@
         "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
       },
       "status": "FAIL",
-      "missing_entry": "skills/delivermate/SKILL.md",
+      "missing_entry": "skills/blackboard-assistant/SKILL.md",
       "other_locations": [
+        "experiments/pilot/v1/blackboard-study/SKILL.md",
+        "experiments/pilot/v2/blackboard-study/SKILL.md",
         "experiments/skills/skill-v1/SKILL.md",
-        "experiments/skills/skill-v2/SKILL.md",
-        "pilot/v1/blackboard-study/SKILL.md",
-        "pilot/v2/blackboard-study/SKILL.md"
+        "experiments/skills/skill-v2/SKILL.md"
       ],
       "action": "Check the existing copy and move it to the required ZIP path."
     },
@@ -48,7 +48,7 @@
       "change": "baseline",
       "fields": [],
       "strength": "required",
-      "path": "skills/delivermate/scripts/review_project.py",
+      "path": "skills/blackboard-assistant/scripts/review_project.py",
       "evidence": {
         "source_id": "guide",
         "location": "guide p. 16, brief A9 Deliver",
@@ -57,7 +57,7 @@
         "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
       },
       "status": "PASS",
-      "matched": "skills/delivermate/scripts/review_project.py"
+      "matched": "skills/blackboard-assistant/scripts/review_project.py"
     },
     {
       "rule_id": "skill-examples",
@@ -140,12 +140,17 @@
       "missing_entry": "experiments/results/exp-001/README.md",
       "other_locations": [
         "README.md",
+        "docs/README.md",
+        "docs/field-check/README.md",
+        "docs/guide/README.md",
+        "examples/README.md",
         "examples/zip_review/README.md",
         "experiments/README.md",
         "experiments/audit/README.md",
         "experiments/next/README.md",
+        "experiments/pilot/README.md",
         "experiments/tasks/README.md",
-        "pilot/README.md"
+        "tests/README.md"
       ],
       "action": "Check the existing copy and move it to the required ZIP path."
     },

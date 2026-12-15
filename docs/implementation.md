@@ -1,10 +1,10 @@
-# DeliverMate · A9 技术设计与实现
+# Blackboard Assistant · A9 技术设计与实现
 
 **要回答的问题**　最新要求中，哪些适用于我？这次准备交的具体版本还有哪些遗漏，依据在哪里？
 
-[离线演示页](workflow.html) · [课程 A9 要求](https://nlp-course-cuhksz.github.io/final-project.html#trackA) · [真实场景验收](field-check.md) · [证据审计](../experiments/audit/README.md)
+[离线演示页](workflow.html) · [课程 A9 要求](https://nlp-course-cuhksz.github.io/final-project.html#trackA) · [真实场景验收](field-check/README.md) · [证据审计](../experiments/audit/README.md)
 
-原型快照见 [pilot](../pilot/README.md)；当前开发入口是 [skills/delivermate](../skills/delivermate/SKILL.md)。本文描述 V3 的实际实现与边界。`pilot/` 中的 `blackboard-study` v1/v2 是早期原型（只做附件校验与同步）；A9 实验的 V1/V2 是 2026-12 冻结的指令条件；V3-A 是同一 V2 指令下仅改工具参数描述的条件（见 [audit README](../experiments/audit/README.md)）。产品 V3 是本文描述的完整 Skill。
+原型快照见 [pilot](../experiments/pilot/README.md)；当前开发入口是 [skills/blackboard-assistant](../skills/blackboard-assistant/SKILL.md)。本文描述 V3 的实际实现与边界。`experiments/pilot/` 中的 `blackboard-study` v1/v2 是早期原型（只做附件校验与同步）；A9 实验的 V1/V2 是 2026-12 冻结的指令条件；V3-A 是同一 V2 指令下仅改工具参数描述的条件（见 [audit README](../experiments/audit/README.md)）。产品 V3 是本文描述的完整 Skill。
 
 ## 1. 同一个 Skill，三个入口
 
@@ -71,7 +71,7 @@
 
 - [examples/zip_review](../examples/zip_review)：真实调用 `check_delivery.py`，演示 B 班缺 CSV（文件在工作目录）、A 班豁免、班别未知、重新打包后复查；回放文件由真实运行生成并归一化路径；规则是人预先整理的。
 - [examples/project_review](../examples/project_review)：用 `review_project` 演示带出处的基线、补充公告更新、A/B 班范围、缺班别、重新打包后复查与历史跟随。
-- [真实场景验收（Issue #18）](field-check.md)：从课程指南第 4/5/16 页与官网 A9 摘取要求，生成 13 条带引文的仓库检查清单；对仓库快照（ZIP 仅作只读测试载体）完整通过；模拟删除 `SKILL.md` 与三条件表时正确阻塞，恢复后与首次一致；历史重复写入稳定、输入文件哈希不变。
+- [真实场景验收（Issue #18）](field-check/README.md)：从课程指南第 4/5/16 页与官网 A9 摘取要求，生成 13 条带引文的仓库检查清单；对仓库快照（ZIP 仅作只读测试载体）完整通过；模拟删除 `SKILL.md` 与三条件表时正确阻塞，恢复后与首次一致；历史重复写入稳定、输入文件哈希不变。
 
 ## 5. 实验与证据边界
 
@@ -84,6 +84,6 @@
 
 ## 6. 未实现或明确不做
 
-- 规则自动抽取仍由 Agent 阅读材料完成，不是程序 NLP 抽取；脚本只校验引文与已记录约束。
-- 语义复核、第二 Agent/模型条件、企业迁移仍是后续探索（见 [roadmap](roadmap.md)）；本轮不制作海报与最终报告。
+- [公告导入器](../skills/blackboard-assistant/references/source_tracking.md) 可解析限定格式的英文条款。自由文本、复杂撤销和适用范围仍需逐项核对。
+- 语义复核与第二个 Agent 的评估仍在[计划中](roadmap.md)。企业变更单已用[模拟案例](../examples/notice_review/demo.py)回放，尚无真实客户验证。
 - 无 OCR、不执行 Notebook 单元格、不检查压缩包 CRC/内容质量；跨版本历史只保存规则与来源快照，不保存旧交付物本身。

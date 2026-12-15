@@ -2,9 +2,9 @@
   "course": "CSC5051",
   "assignment": "A9-final-project",
   "target": "project.zip",
-  "target_sha256": "cb4fe6e3cf72371ec9baa8bd1b861a1a09c2b9f0fd3af62f2cc01546ef007892",
-  "previous_snapshot": "ee2d2ff1bd8bd10b3782b4df7caa180b7731c6af951a5fe774398b06b4a525dd",
-  "recorded_snapshot": "ee2d2ff1bd8bd10b3782b4df7caa180b7731c6af951a5fe774398b06b4a525dd",
+  "target_sha256": "d5463b67e584cd1f4b3effca0c39648bcc356dd360564223773e4619f86a348d",
+  "previous_snapshot": "23b476370c6506f56b6be294d726afabde62c4908d1f1c346c880318b215a67b",
+  "recorded_snapshot": "23b476370c6506f56b6be294d726afabde62c4908d1f1c346c880318b215a67b",
   "history_status": "unchanged",
   "summary": {
     "verdict": "pass",
@@ -22,7 +22,7 @@
       "change": "unchanged",
       "fields": [],
       "strength": "required",
-      "path": "skills/delivermate/SKILL.md",
+      "path": "skills/blackboard-assistant/SKILL.md",
       "evidence": {
         "source_id": "guide",
         "location": "guide p. 16, brief A9 Deliver",
@@ -31,9 +31,9 @@
         "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
       },
       "status": "PASS",
-      "matched": "skills/delivermate/SKILL.md",
+      "matched": "skills/blackboard-assistant/SKILL.md",
       "previous_status": "PASS",
-      "previous_path": "skills/delivermate/SKILL.md",
+      "previous_path": "skills/blackboard-assistant/SKILL.md",
       "previous_evidence": {
         "line": 22,
         "location": "guide p. 16, brief A9 Deliver",
@@ -47,7 +47,7 @@
       "change": "unchanged",
       "fields": [],
       "strength": "required",
-      "path": "skills/delivermate/scripts/review_project.py",
+      "path": "skills/blackboard-assistant/scripts/review_project.py",
       "evidence": {
         "source_id": "guide",
         "location": "guide p. 16, brief A9 Deliver",
@@ -56,9 +56,9 @@
         "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
       },
       "status": "PASS",
-      "matched": "skills/delivermate/scripts/review_project.py",
+      "matched": "skills/blackboard-assistant/scripts/review_project.py",
       "previous_status": "PASS",
-      "previous_path": "skills/delivermate/scripts/review_project.py",
+      "previous_path": "skills/blackboard-assistant/scripts/review_project.py",
       "previous_evidence": {
         "line": 22,
         "location": "guide p. 16, brief A9 Deliver",

@@ -1,10 +1,10 @@
-# DeliverMate · 交付复查
+# Blackboard Assistant · 交付复查
 
 **有必交项未满足**
 
 项目 ` CSC5051 ` / ` A9-final-project `
 
-核验对象 ` project-missing.zip ` · SHA-256 ` d556623722dc474d3c1e3bfdb4a864c3fc8d25743abe23f06e93bc95f3801ee8 `
+核验对象 ` project-missing.zip ` · SHA-256 ` e94a1f877d119935dab307295c7f91fd00f614f183ea34492d75604d7c6c85c2 `
 
 适用范围 ` {} `
 
@@ -12,12 +12,12 @@
 
 ## 必须处理（2）
 
-### ` skill-md ` · ` skills/delivermate/SKILL.md `
+### ` skill-md ` · ` skills/blackboard-assistant/SKILL.md `
 
 - 首次核对 · FAIL
 - 依据 ` guide L22 Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short ”when not to use it” section. `
-- 包内未找到 ` skills/delivermate/SKILL.md `
-- 其他路径 ` ["experiments/skills/skill-v1/SKILL.md", "experiments/skills/skill-v2/SKILL.md", "pilot/v1/blackboard-study/SKILL.md", "pilot/v2/blackboard-study/SKILL.md"] `
+- 包内未找到 ` skills/blackboard-assistant/SKILL.md `
+- 其他路径 ` ["experiments/pilot/v1/blackboard-study/SKILL.md", "experiments/pilot/v2/blackboard-study/SKILL.md", "experiments/skills/skill-v1/SKILL.md", "experiments/skills/skill-v2/SKILL.md"] `
 - 下一步　` Check the existing copy and move it to the required ZIP path. `
 
 ### ` three-condition-table ` · ` experiments/results/exp-001/README.md `
@@ -25,16 +25,16 @@
 - 首次核对 · FAIL
 - 依据 ` guide L22 Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short ”when not to use it” section. `
 - 包内未找到 ` experiments/results/exp-001/README.md `
-- 其他路径 ` ["README.md", "examples/zip_review/README.md", "experiments/README.md", "experiments/audit/README.md", "experiments/next/README.md", "experiments/tasks/README.md", "pilot/README.md"] `
+- 其他路径 ` ["README.md", "docs/README.md", "docs/field-check/README.md", "docs/guide/README.md", "examples/README.md", "examples/zip_review/README.md", "experiments/README.md", "experiments/audit/README.md", "experiments/next/README.md", "experiments/pilot/README.md", "experiments/tasks/README.md", "tests/README.md"] `
 - 下一步　` Check the existing copy and move it to the required ZIP path. `
 
 ## 已通过（11）
 
-### ` skill-scripts ` · ` skills/delivermate/scripts/review_project.py `
+### ` skill-scripts ` · ` skills/blackboard-assistant/scripts/review_project.py `
 
 - 首次核对 · PASS
 - 依据 ` guide L22 Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short ”when not to use it” section. `
-- 已匹配 ` skills/delivermate/scripts/review_project.py `
+- 已匹配 ` skills/blackboard-assistant/scripts/review_project.py `
 
 ### ` skill-examples ` · ` examples/zip_review/demo.py `
 

@@ -6,7 +6,7 @@ import sys
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[2]
-sys.path.insert(0, str(ROOT / "skills/delivermate/scripts"))
+sys.path.insert(0, str(ROOT / "skills/blackboard-assistant/scripts"))
 from extract_brief import extract
 from review_project import review
 from project_report import format_report

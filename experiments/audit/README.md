@@ -1,4 +1,4 @@
-# DeliverMate evidence audit
+# Blackboard Assistant evidence audit
 
 [Version history and matched attempts](compare_notes.md) · [Task types and costs](subgroups.md)
 

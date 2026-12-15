@@ -64,7 +64,7 @@ def cluster(ax,labels,series,legend,labels_on=True,palette=colors):
 def main():
     orig=rows("summary")
     old=trials("")
-    fig,ax=frame("01     DELIVERMATE    /    WORKFLOW","From a changed brief to a verified submission",
+    fig,ax=frame("01     BLACKBOARD ASSISTANT    /    WORKFLOW","From a changed brief to a verified submission",
                  "Illustrative scenario. The check establishes file presence at the requested path only.")
     ax.set(xlim=(0,1),ylim=(0,1))
     ax.axis("off")

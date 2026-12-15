@@ -1,4 +1,0 @@
-interface:
-  display_name: "DeliverMate"
-  short_description: "Track changing requirements and verify deliverables"
-  default_prompt: "Use $delivermate to check my final package against the brief and its updates, with evidence for each finding."

@@ -1,10 +1,10 @@
-# DeliverMate · 交付复查
+# Blackboard Assistant · 交付复查
 
 **已核对的必交项通过**
 
 项目 ` CSC5051 ` / ` A9-final-project `
 
-核验对象 ` project.zip ` · SHA-256 ` cb4fe6e3cf72371ec9baa8bd1b861a1a09c2b9f0fd3af62f2cc01546ef007892 `
+核验对象 ` project.zip ` · SHA-256 ` d5463b67e584cd1f4b3effca0c39648bcc356dd360564223773e4619f86a348d `
 
 适用范围 ` {} `
 
@@ -12,17 +12,17 @@
 
 ## 已通过（13）
 
-### ` skill-md ` · ` skills/delivermate/SKILL.md `
+### ` skill-md ` · ` skills/blackboard-assistant/SKILL.md `
 
 - 首次核对 · PASS
 - 依据 ` guide L22 Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short ”when not to use it” section. `
-- 已匹配 ` skills/delivermate/SKILL.md `
+- 已匹配 ` skills/blackboard-assistant/SKILL.md `
 
-### ` skill-scripts ` · ` skills/delivermate/scripts/review_project.py `
+### ` skill-scripts ` · ` skills/blackboard-assistant/scripts/review_project.py `
 
 - 首次核对 · PASS
 - 依据 ` guide L22 Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short ”when not to use it” section. `
-- 已匹配 ` skills/delivermate/scripts/review_project.py `
+- 已匹配 ` skills/blackboard-assistant/scripts/review_project.py `
 
 ### ` skill-examples ` · ` examples/zip_review/demo.py `
 
