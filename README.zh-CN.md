@@ -2,7 +2,7 @@
 
 **老师改了要求，我准备交的这一版还缺什么？**
 
-[English](README.md) · [开发版 Skill](skills/delivermate/SKILL.md) · [技术设计](docs/implementation.md) · [协作指南](CONTRIBUTING.md)
+[English](README.md) · [开发版 Skill](skills/delivermate/SKILL.md) · [技术设计](docs/implementation.md) · [协作指南](CONTRIBUTING.md) · [A9 路线图与分工](docs/roadmap.md)
 
 DeliverMate 是港中深 NLP 课程 A9 小组项目。我们从 Blackboard 附件同步入手，研究如何让 Agent 在多份说明、补充公告和本地文件之间找到适用的要求，并逐条给出交付证据。
 
