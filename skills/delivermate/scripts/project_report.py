@@ -15,7 +15,9 @@ def literal(value):
 def citation(ref):
     if not ref:
         return ""
-    return f"{ref['source_id']} L{ref['line']}  {ref['quote']}"
+    version = ref.get("teacher_version")
+    label = f"{version['item']} v{version['revision']} · " if version else ""
+    return label + f"{ref['source_id']} L{ref['line']}  {ref['quote']}"
 
 
 def format_report(result):
@@ -32,6 +34,16 @@ def format_report(result):
              "", "核验对象 "+literal(result["target"])+" · SHA-256 "+literal(result["target_sha256"] or "无法读取"),
              "", "适用范围 "+literal(json.dumps(summary["scope"],ensure_ascii=False,sort_keys=True)),
              "", "历史状态 "+literal(result["history_status"])]
+    if result.get("events"):
+        lines += ["", "## 时间记录", "", "仅核对文件。提交时间和生效范围仍需按实际记录确认。"]
+        names = {"published":"发布", "effective":"生效", "deadline":"截止", "late_until":"迟交截止"}
+        for event in result["events"]:
+            time = event["utc"] if event["status"] == "observed" else event["status"]
+            lines.append("- " + names[event["kind"]] + " " + literal(time) + " · " +
+                         literal(citation(event["evidence"])))
+    if result.get("unresolved"):
+        lines += ["", "## 尚未解析的条款", ""]
+        lines.extend("- " + literal(citation(ref)) for ref in result["unresolved"])
     for item in result["rules"]:
         status = item["status"]
         bucket = (4 if status=="N/A" else 2 if item["strength"]!="required" else

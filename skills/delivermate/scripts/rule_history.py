@@ -25,7 +25,7 @@ def relative(name):
     return name
 
 
-def evidence_bundle(filename):
+def evidence_bundle(filename, course_root=None):
     """Read UTF-8 source snapshots alongside the rule manifest. Verify exact quotes."""
     parent = filename.resolve().parent
     doc = json.loads(filename.read_text(encoding="utf-8-sig"))
@@ -39,12 +39,22 @@ def evidence_bundle(filename):
         raise ValueError("Provide a mapping of source IDs to relative text paths")
     raw, text = {}, {}
     for sid, name in sources.items():
-        path = (parent / relative(name)).resolve()
-        if not sid or not path.is_relative_to(parent) or path.suffix.lower() not in (".txt", ".md"):
-            raise ValueError("Only local .txt and .md source snapshots are accepted")
-        data = path.read_bytes()
+        if not sid:
+            raise ValueError("Source ID required")
+        if isinstance(name, dict):
+            from teacher_versions import original
+            if Path(str(name.get("item"))).suffix.lower() not in (".txt", ".md"):
+                raise ValueError("Use an archived text or Markdown source")
+            data = original(course_root, name, doc["course"])
+        else:
+            path = (parent / relative(name)).resolve()
+            if not path.is_relative_to(parent) or path.suffix.lower() not in (".txt", ".md"):
+                raise ValueError("Only local .txt and .md source snapshots are accepted")
+            data = path.read_bytes()
         raw[sid] = data
         text[sid] = data.decode("utf-8-sig").replace("\r\n", "\n")
+    archived = {sid: {"item": src["item"], "revision": src["revision"]}
+                for sid, src in sources.items() if isinstance(src, dict)}
     doc["sources"] = {sid: fingerprint(data) for sid, data in raw.items()}
     def locate(ref):
         if not isinstance(ref, dict):
@@ -64,6 +74,9 @@ def evidence_bundle(filename):
         if line > len(lines) or quote not in "\n".join(lines[line-1:line+quote.count("\n")]):
             raise ValueError(f"Quotation does not start on line {line} in {sid}")
         ref["line"], ref["sha256"] = line, doc["sources"][sid]
+        ref.pop("teacher_version", None)
+        if sid in archived:
+            ref["teacher_version"] = archived[sid]
     if not isinstance(doc.get("rules"), list) or not isinstance(doc.get("withdrawn", []), list):
         raise ValueError("Expected rules and optional withdrawn arrays")
     if not doc["rules"] and not doc.get("withdrawn"):
@@ -77,6 +90,17 @@ def evidence_bundle(filename):
         locate(rule.get("evidence"))
         if "conflict" in rule:
             locate(rule["conflict"])
+    if not isinstance(doc.get("events", []), list) or not isinstance(doc.get("unresolved", []), list):
+        raise ValueError("Expected lists of events and unresolved text")
+    for event in doc.get("events", []):
+        locate(event["evidence"])
+        if not isinstance(event.get("value"), str) or not event["value"].strip():
+            raise ValueError("Missing event value")
+        scope = event.get("applies_if", {})
+        if not isinstance(scope, dict) or any(not k or not isinstance(v, str) or not v for k,v in scope.items()):
+            raise ValueError("Invalid event scope")
+    for ref in doc.get("unresolved", []):
+        locate(ref)
     return doc, raw
 
 
@@ -115,6 +139,12 @@ class History:
     """One head per course, assignment and scope. Content hashes link earlier versions."""
     def __init__(self, root, doc, scope):
         self.key = [doc["course"], doc["assignment"], scope]
+        # A deeply nested Windows temp folder plus two digests can exceed MAX_PATH.
+        if os.name == "nt" and len(str(root.resolve())) + 148 >= 260:
+            resolved = str(root.resolve())
+            if not resolved.startswith("\\\\?\\"):
+                root = Path("\\\\?\\UNC\\" + resolved[2:] if resolved.startswith("\\\\")
+                            else "\\\\?\\" + resolved)
         self.directory = root / fingerprint(canonical(self.key))
         self.objects = self.directory / "objects"
         self.head = self.directory / "HEAD"

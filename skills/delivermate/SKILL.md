@@ -27,6 +27,8 @@ The user names a concrete deliverable (file, ZIP or revision) and readable requi
 
 ## Trace updates
 
+Read [source tracking](references/source_tracking.md) for opt-in retention, checking teacher revisions against a student's notebook, or importing a structured brief. For free-form text, keep a separate source-linked record of publication, effective date, deadline and late cutoff. Keep the original timezone and mark missing offsets unresolved. Verify the relevant dates and scope before applying a notice. File checks never establish on-time submission.
+
 Compare prior source, new source and working copy separately. Check any prior copy against its recorded hash before attributing a change. A hash alone cannot reconstruct a lost version. A synchronized path can point to a student's edited copy.
 
 When comparing notebooks, align cells by stable ID where possible. Separate instructor changes from local edits. Flag overlapping edits for review. A changed example does not establish a new submission rule. Leave local work untouched when asked for a review.

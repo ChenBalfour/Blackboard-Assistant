@@ -4,7 +4,7 @@
 
 项目 ` CSC5051 ` / ` A9-final-project `
 
-核验对象 ` project-missing.zip ` · SHA-256 ` ee6cfd9a18c56aebe5e774a8e7de873ee387fcf0df2ea7f31fab8184d927ff61 `
+核验对象 ` project-missing.zip ` · SHA-256 ` d556623722dc474d3c1e3bfdb4a864c3fc8d25743abe23f06e93bc95f3801ee8 `
 
 适用范围 ` {} `
 
@@ -25,7 +25,7 @@
 - 首次核对 · FAIL
 - 依据 ` guide L22 Deliver. the skill repository (SKILL.md, scripts, examples), the eval suite, the three-condition table, and a short ”when not to use it” section. `
 - 包内未找到 ` experiments/results/exp-001/README.md `
-- 其他路径 ` ["README.md", "examples/zip_review/README.md", "experiments/README.md", "experiments/audit/README.md", "experiments/tasks/README.md", "pilot/README.md"] `
+- 其他路径 ` ["README.md", "examples/zip_review/README.md", "experiments/README.md", "experiments/audit/README.md", "experiments/next/README.md", "experiments/tasks/README.md", "pilot/README.md"] `
 - 下一步　` Check the existing copy and move it to the required ZIP path. `
 
 ## 已通过（11）

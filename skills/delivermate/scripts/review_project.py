@@ -4,6 +4,7 @@ import importlib
 import json
 from pathlib import Path
 import sys
+import sqlite3
 import zipfile
 
 import check_delivery as checks
@@ -91,14 +92,14 @@ def inspect(rule, scope, target, root):
         return dict(status="UNKNOWN", reason="Cannot safely inspect a unique readable document within 32 MiB.")
 
 
-def review(manifest, target, scope, workdir=None, history=None, record=False):
+def review(manifest, target, scope, workdir=None, history=None, record=False, course_root=None):
     if record and history is None:
         raise ValueError("Recording needs a history directory")
     if workdir:
         workdir = workdir.resolve()
         if not workdir.is_dir():
             raise ValueError("Working folder is unavailable")
-    doc, raw = evidence_bundle(manifest)
+    doc, raw = evidence_bundle(manifest, course_root)
     validate(doc)
     store = History(history, doc, scope) if history else None
     previous, old_doc = store.current() if store else (None, None)
@@ -155,13 +156,20 @@ def review(manifest, target, scope, workdir=None, history=None, record=False):
     if update.digest(target) != initial:
         raise ValueError("The selected ZIP changed during review")
     summary = checks.summarize(rows, scope)
-    confirmed = not missing and not any("conflict" in r for r in doc["rules"])
+    from extract_brief import timeline
+    events = timeline(doc.get("events", []), scope)
+    pending = doc.get("unresolved", [])
+    if pending and summary["verdict"] != "fail":
+        summary.update(verdict="unknown", note="Read the unresolved source lines before clearance.")
+    confirmed = not pending and not missing and not any("conflict" in r for r in doc["rules"])
     saved = store.record(doc, raw, previous) if record and confirmed else None
     return dict(course=doc["course"], assignment=doc["assignment"], target=target.name,
                 target_sha256=initial, previous_snapshot=previous, recorded_snapshot=saved,
                 history_status=("read_only" if not record else "held_for_review" if not confirmed
                                 else "unchanged" if saved == previous else "recorded"),
-                summary=summary, rules=rows)
+                summary=summary, rules=rows,
+                **({"events": events, "timeliness": "unverified"} if events else {}),
+                **({"unresolved": pending} if pending else {}))
 
 
 def main():
@@ -170,6 +178,7 @@ def main():
     p.add_argument("--target", type=Path, required=True)
     p.add_argument("--workdir", type=Path)
     p.add_argument("--history", type=Path)
+    p.add_argument("--course-root", type=Path)
     p.add_argument("--record", action="store_true")
     p.add_argument("--format", choices=("json","markdown"), default="json")
     p.add_argument("--scope", action="append", default=[])
@@ -178,7 +187,7 @@ def main():
         scope = checks.parse_scope(args.scope)
         if len(scope) != len(args.scope) or any(not v for v in scope.values()):
             raise ValueError("Use one non-empty value per scope field")
-        out = review(args.manifest, args.target, scope, args.workdir, args.history, args.record)
+        out = review(args.manifest, args.target, scope, args.workdir, args.history, args.record, args.course_root)
         if args.format == "markdown":
             from project_report import format_report
             sys.stdout.reconfigure(encoding="utf-8")
@@ -186,7 +195,7 @@ def main():
         else:
             print(json.dumps(out, ensure_ascii=True, indent=2))
         return checks.VERDICT_EXIT[out["summary"]["verdict"]]
-    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as exc:
+    except (sqlite3.Error, OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as exc:
         print(json.dumps({"error": str(exc)}), file=sys.stderr)
         return 2
 
