@@ -1,4 +1,4 @@
-# DeliverMate follow-up | 15 December 2026
+# Blackboard Assistant follow-up | 15 December 2026
 
 The original record at commit `a362068` is preserved. The original V2 prompt predates the development-set scoring fixes. The evaluated V2 addition was guidance for using a checker available to every condition. The old harness exposed an array of opaque objects and did not load the linked rules file.
 

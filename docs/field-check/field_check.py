@@ -7,7 +7,7 @@ Run from the repository root:
 
 The script packages the current worktree (files listed by git, ignoring
 ignored outputs) into a test ZIP, runs
-skills/delivermate/scripts/review_project.py against
+skills/blackboard-assistant/scripts/review_project.py against
 docs/field-check/manifest.json for the intact snapshot, for a copy with two
 required files removed (a clearly simulated deletion, not a teacher's
 revision) and for the intact snapshot again. It repeats the baseline and
@@ -30,10 +30,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MANIFEST = HERE / "manifest.json"
-REVIEW = ROOT / "skills" / "delivermate" / "scripts" / "review_project.py"
+REVIEW = ROOT / "skills" / "blackboard-assistant" / "scripts" / "review_project.py"
 REPORTS = HERE / "reports"
 ZIP_TIME = (2026, 1, 1, 0, 0, 0)
-SIMULATED_REMOVAL = ("skills/delivermate/SKILL.md",
+SIMULATED_REMOVAL = ("skills/blackboard-assistant/SKILL.md",
                      "experiments/results/exp-001/README.md")
 
 
@@ -91,7 +91,7 @@ def main():
     reports = REPORTS
     reports.mkdir(exist_ok=True)
     watched = [ROOT / "README.md", ROOT / "requirements.txt",
-               ROOT / "skills" / "delivermate" / "SKILL.md",
+               ROOT / "skills" / "blackboard-assistant" / "SKILL.md",
                ROOT / "experiments" / "results" / "exp-001" / "README.md",
                MANIFEST]
     before = {str(path.relative_to(ROOT)): sha256(path) for path in watched
@@ -138,7 +138,7 @@ def main():
     if blocking != ["skill-md", "three-condition-table"]:
         problems.append(f"unexpected blocking failures: {blocking}")
     if [row.get("missing_entry") for row in missing_json["rules"]
-            if row["rule_id"] in blocking] != ["skills/delivermate/SKILL.md",
+            if row["rule_id"] in blocking] != ["skills/blackboard-assistant/SKILL.md",
                                                "experiments/results/exp-001/README.md"]:
         problems.append("blocking rows should name the removed paths")
     if restored.returncode != 0 or restored_json != baseline_json:
@@ -159,7 +159,7 @@ def main():
     if changed:
         problems.append("input files changed: " + ", ".join(changed))
 
-    print("Field check (Issue #18) - DeliverMate repository snapshot")
+    print("Field check (Issue #18) - Blackboard Assistant repository snapshot")
     print("Test carrier: a test ZIP of the worktree; the course does not require a ZIP for the A9 repository.")
     print(f"Manifest: docs/field-check/manifest.json ({len(baseline_json['rules'])} rules; "
           "sources: guide page 5 checklist, guide page 16 brief A9, website Track A A9)")
@@ -176,7 +176,7 @@ def main():
           f"rebuilt ZIP hash stable ({intact_hash[:12]})")
     print("Reports: docs/field-check/reports/baseline.{json,md}, missing.{json,md}, "
           "restored.json, history-{first,second}.json")
-    print("Not machine-checkable here (manual review in docs/field-check.md): README content, "
+    print("Not machine-checkable here (manual review in docs/field-check/README.md): README content, "
           "model versions, 'when not to use it' text, the 20-40 prompt count, blinding.")
     if problems:
         print("UNEXPECTED RESULT:")

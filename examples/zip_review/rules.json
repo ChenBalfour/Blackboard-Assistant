@@ -1,4 +1,11 @@
 {
+  "schema": 1,
+  "course": "DATA3020",
+  "assignment": "A3",
+  "sources": {
+    "brief-01": "brief.md",
+    "notice-02": "notice.md"
+  },
   "rules": [
     {
       "id": "a3.report",

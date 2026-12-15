@@ -14,12 +14,12 @@ python -B examples/zip_review/demo.py
 ```
 
 The command creates a temporary working folder and ZIPs, runs
-`skills/delivermate/scripts/check_delivery.py` on each scenario, and exits 0
+`skills/blackboard-assistant/scripts/check_delivery.py` on each scenario, and exits 0
 only when every scenario matches its expected per-rule statuses, verdict and
 exit code (1 missing required file, 0 pass, 3 needs a decision). An unexpected
 result is printed as `UNEXPECTED RESULT` and makes the command fail.
 
-The integrated replay builds on the DeepSeek handoff at `e504ccb`.
+The sample rules include source references for use with the [full reviewer](../../docs/guide/README.md).
 Successful runs write five files. Use `--out PATH` to keep the included copies
 untouched. The tests compare fresh results against the recorded files.
 

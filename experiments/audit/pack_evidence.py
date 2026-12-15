@@ -10,14 +10,14 @@ from tempfile import TemporaryDirectory
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 
 HERE = Path(__file__).resolve().parent
-TARGET = HERE.parents[1]/"private/exports/DeliverMate-evidence.zip"
+TARGET = HERE.parents[1]/"private/exports/Blackboard-Assistant-evidence.zip"
 TABLES = ("trials summary paired failures first-request judge-remaining judge-transfer "
           "failure-types strata matched pair-rows").split()
 TABLES += [f"{batch}-{table}" for batch in ("dev","replay","transfer","extension")
            for table in ("trials","summary","paired")]
 FILES = ["metrics.py","check_tables.py","compare_pairs.py","plot_strata.py","strata.svg",
          "groups.csv","compare_notes.md","subgroups.md"] + [f"tables/{name}.csv" for name in TABLES]
-README = """# DeliverMate | Offline evidence
+README = """# Blackboard Assistant | Offline evidence
 
 Extract the entire archive. Run these commands from the extracted folder using Python 3.9+.
 The scripts use only the standard library. No API, network, credentials or model logs are needed.

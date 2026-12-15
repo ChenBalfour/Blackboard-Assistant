@@ -1,4 +1,4 @@
-# What changed in DeliverMate?
+# What changed in Blackboard Assistant?
 
 **The eight extra full passes came from cases where the original interface ran out of steps.** On the 30 matched attempts in which both agents answered, each earned 24 full passes. The data support a gain in completion under a fixed budget. A broader claim about answer quality needs more evidence.
 

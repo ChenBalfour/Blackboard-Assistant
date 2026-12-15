@@ -1,6 +1,21 @@
-# DeliverMate · A9 experiment
+# Blackboard Assistant · A9 experiment
 
-This directory holds the frozen evaluation for the A9 research question:
+[Project home](../README.md) · [Install the current skill](../skills/blackboard-assistant/SKILL.md) · [Run the demos](../examples/README.md)
+
+## Study directory
+
+| Area | Contents |
+| --- | --- |
+| [Pilot](pilot/README.md) | Original Blackboard prototype and fixtures. The pilot version numbers predate the evaluation. |
+| [Frozen skills](skills/) · [Tasks](tasks/README.md) · [Scoring](rubric/rubric.md) | Historical instructions, task inputs, keys and scoring rules |
+| [Harness](harness/) · [First results](results/exp-001/README.md) | Runner and recorded three-condition study |
+| [Follow-up](followup/PLAN.md) · [Extension](followup/EXTENSION.md) | Separate prompt and tool-interface comparisons |
+| [Audit](audit/README.md) | Recompute the public tables offline without a model key |
+| [Future designs](next/README.md) | Proposed experiments and offline preflight checks |
+
+Use the audit commands to reproduce existing results. Live runs call a model provider and may incur charges. Historical skill names are preserved for reproducibility.
+
+## Research question
 
 > **Does a packaged skill change what an agent produces on held-out delivery-check tasks, and what does the gain cost?**
 
@@ -17,7 +32,7 @@ The task a classmate does badly by hand: before submitting an assignment, check 
 - All three conditions get the **same model, same tool list, same step budget, same task prompts and the same clean workspace** per task. Only the injected skill text differs.
 - v1 and v2 differ **only** in the checker paragraph plus the two checker files; everything else in SKILL.md is identical. This isolates the checked-in V2 change.
 - The checker is exposed through the harness tool `run_checker`, which calls `check_delivery.py` programmatically. The skill instructions name the CLI; the harness wraps it. No shell access is granted to the agent.
-- Model and API are pinned per run and logged (see harness). The pilot's `v1/v2` folder names refer to the original Blackboard prototypes and are **not** the experiment versions; only this directory is authoritative for the experiment.
+- Model and API are pinned per run and logged (see harness). The [pilot folders](pilot/README.md) contain the original prototypes. The study uses the archived instructions in [skills](skills/).
 
 ## Task set
 
@@ -86,6 +101,6 @@ pypdf 6.19.0; the offline harness, scorer and audits need only the standard
 library. Do not re-run the paid experiments without a new agreed budget. The
 API key goes into the repository root `.env` (`DEEPSEEK_API_KEY=...`), which
 is gitignored and loaded by the harness automatically. The scorer is covered
-by `tests/test_scorer.py`, the judge stub by `tests/test_judge.py`, the mock
-API by `tests/test_harness_integration.py`, and the task set by
+by `tests/research/test_scorer.py`, the judge stub by `tests/research/test_judge.py`, the mock
+API by `tests/research/test_harness_integration.py`, and the task set by
 `tasks/verify_tasks.py`.

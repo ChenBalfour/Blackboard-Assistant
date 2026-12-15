@@ -1,0 +1,4 @@
+interface:
+  display_name: "Blackboard Assistant"
+  short_description: "Track changing requirements and verify deliverables"
+  default_prompt: "Use $blackboard-assistant to check my final package against the brief and its updates, with evidence for each finding."

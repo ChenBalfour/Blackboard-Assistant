@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeliverMate · 人工复核</title>
+<title>Blackboard Assistant · 人工复核</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#162e43;font:15px/1.58 system-ui,"Microsoft YaHei",sans-serif}
 main{max-width:1440px;padding:18px 3vw 28px;margin:auto} header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
@@ -26,7 +26,7 @@ details{margin:9px 0}summary{cursor:pointer;font-weight:600}.marked{border-color
 @media(max-width:850px){.grid{grid-template-columns:1fr}.panel{max-height:none}main{padding:12px}.panel,footer{padding:14px}.sep{margin-left:0}}
 </style>
 <main>
-<header><div class="logo"><i>✓</i> DeliverMate <small>人工复核 · 离线模式</small></div>
+<header><div class="logo"><i>✓</i> Blackboard Assistant <small>人工复核 · 离线模式</small></div>
 <div class="row"><strong id="progress"></strong><button id="restore">导入进度</button><input type="file" accept=".json" id="file" hidden><button id="export" class="primary">导出评分</button></div></header>
 <div class="progress"><div id="bar"></div></div>
 <nav><h1 id="title"></h1><div class="row"><button id="prev">← 上一份</button><button id="next">下一份 →</button><button id="skip">找未评的回答</button></div></nav>
@@ -49,7 +49,7 @@ details{margin:9px 0}summary{cursor:pointer;font-weight:600}.marked{border-color
 <script>
 "use strict";
 const $=id=>document.getElementById(id);
-const records=JSON.parse($('data').textContent), batch="__UID__", key="DeliverMate-rating-"+batch;
+const records=JSON.parse($('data').textContent), batch="__UID__", key="DeliverMate-rating-"+batch; // Keep existing offline ratings across the rename.
 const buttons=[...document.querySelectorAll("[data-vote]")];
 let index=0,ratings={},draft={};
 function valid(x){
@@ -106,7 +106,7 @@ buttons.forEach(b=>b.onclick=()=>edit(b.dataset.vote));
 $('note').oninput=()=>edit();$('category').onchange=()=>edit();
 $('advance').onclick=()=>Object.keys(ratings).length===records.length?$('export').click():nextUnrated();
 $('export').onclick=()=>{const blob=new Blob([JSON.stringify(saved(),null,2)],{type:'application/json'});
- let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DeliverMate-review-'+Object.keys(ratings).length+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('info').textContent='已请求导出 '+Object.keys(ratings).length+' 条评分。'};
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Blackboard-Assistant-review-'+Object.keys(ratings).length+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('info').textContent='已请求导出 '+Object.keys(ratings).length+' 条评分。'};
 $('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{
  const incoming=valid(JSON.parse(await e.target.files[0].text()));
  if(Object.keys(incoming).some(id=>ratings[id]&&JSON.stringify(incoming[id])!==JSON.stringify(ratings[id]))&&!confirm("部分评分与本地记录不同。使用导入文件中的评分覆盖冲突项？"))return;

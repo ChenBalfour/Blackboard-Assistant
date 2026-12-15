@@ -1,4 +1,4 @@
-DeliverMate offline ZIP review demo
+Blackboard Assistant offline ZIP review demo
 This demo uses prewritten rules from brief.md and notice.md.
   brief-01   brief.md, Section 2 :: The report must be submitted as a single PDF named `report.pdf`, placed at the root of the archive.
   notice-02  notice.md, paragraph 2 :: Section B only: in addition to the existing requirements, include `predictions.csv` at the root of your submission ZIP.

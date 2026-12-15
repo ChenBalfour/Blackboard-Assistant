@@ -2,7 +2,7 @@
   "course": "CSC5051",
   "assignment": "A9-final-project",
   "target": "project.zip",
-  "target_sha256": "cb4fe6e3cf72371ec9baa8bd1b861a1a09c2b9f0fd3af62f2cc01546ef007892",
+  "target_sha256": "d5463b67e584cd1f4b3effca0c39648bcc356dd360564223773e4619f86a348d",
   "previous_snapshot": null,
   "recorded_snapshot": null,
   "history_status": "read_only",
@@ -22,7 +22,7 @@
       "change": "baseline",
       "fields": [],
       "strength": "required",
-      "path": "skills/delivermate/SKILL.md",
+      "path": "skills/blackboard-assistant/SKILL.md",
       "evidence": {
         "source_id": "guide",
         "location": "guide p. 16, brief A9 Deliver",
@@ -31,14 +31,14 @@
         "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
       },
       "status": "PASS",
-      "matched": "skills/delivermate/SKILL.md"
+      "matched": "skills/blackboard-assistant/SKILL.md"
     },
     {
       "rule_id": "skill-scripts",
       "change": "baseline",
       "fields": [],
       "strength": "required",
-      "path": "skills/delivermate/scripts/review_project.py",
+      "path": "skills/blackboard-assistant/scripts/review_project.py",
       "evidence": {
         "source_id": "guide",
         "location": "guide p. 16, brief A9 Deliver",
@@ -47,7 +47,7 @@
         "sha256": "9bf3697c0a39627444c7f5563561f8a994b0a54e07c9edc7401668a642b2a5b7"
       },
       "status": "PASS",
-      "matched": "skills/delivermate/scripts/review_project.py"
+      "matched": "skills/blackboard-assistant/scripts/review_project.py"
     },
     {
       "rule_id": "skill-examples",

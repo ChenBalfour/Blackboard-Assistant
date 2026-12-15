@@ -8,7 +8,7 @@ Run from the repository root:
 The fixture includes prewritten rules for brief.md and notice.md.
 This offline replay performs no live extraction. The demo builds a
 temporary working folder and ZIPs from synthetic text, calls
-skills/delivermate/scripts/check_delivery.py for every scenario, verifies the
+skills/blackboard-assistant/scripts/check_delivery.py for every scenario, verifies the
 checker's JSON and exit code, and writes the checker output to replay/ with
 machine paths normalised to <demo>. The originals are never modified.
 """
@@ -24,7 +24,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
-CHECKER = ROOT / "skills" / "delivermate" / "scripts" / "check_delivery.py"
+CHECKER = ROOT / "skills" / "blackboard-assistant" / "scripts" / "check_delivery.py"
 RULES = HERE / "rules.json"
 
 REPORT_PDF = b"%PDF-1.4\nsynthetic demo report; the checker never reads PDF content\n%%EOF\n"
@@ -232,7 +232,7 @@ def main():
                          for name in before if before[name] != after.get(name)]
 
         lines = []
-        lines.append("DeliverMate offline ZIP review demo")
+        lines.append("Blackboard Assistant offline ZIP review demo")
         lines.append("This demo uses prewritten rules from brief.md and notice.md.")
         for rule_id in ("a3.report", "a3.predictions"):
             evidence = rules_by_id[rule_id]["evidence"]
