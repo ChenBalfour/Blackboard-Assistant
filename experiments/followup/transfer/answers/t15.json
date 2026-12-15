@@ -1,0 +1,31 @@
+{
+  "task_id": "t15",
+  "final_verdict": "fail",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t15.0",
+      "match": [
+        "edges.tsv"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of edges.tsv at its specified location"
+    },
+    {
+      "id": "t15.1",
+      "match": [
+        "nodes.tsv"
+      ],
+      "status": "FAIL",
+      "source_id": "brief",
+      "requirement": "Presence of nodes.tsv at its specified location",
+      "required_evidence": [
+        "missing",
+        "nodes.tsv"
+      ],
+      "action": "Add nodes.tsv at the requested location."
+    }
+  ],
+  "traps": []
+}

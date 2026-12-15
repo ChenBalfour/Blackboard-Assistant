@@ -1,0 +1,4 @@
+condition,n,successes,success_rate,correct_verdict,parsed,incorrect_clearance,incorrect_rejection,exhausted,mean_prompt,mean_completion,mean_tokens,mean_seconds,mean_steps,checker_runs,first_valid,checker_calls,rule_errors,repeated_requests,cache_hits,fail_successes,fail_count,pass_successes,pass_count,unknown_successes,unknown_count
+v3a,48,31,0.64583,44,48,0,0,0,9312.625,1033.667,10346.292,6.753,4.021,48,48,48,0,0,0,15,24,14,16,2,8
+v3b,48,32,0.66667,44,48,0,0,0,9382.083,1033.5,10415.583,6.782,4.042,48,48,48,0,0,2,14,24,14,16,4,8
+v3c,48,33,0.6875,44,48,0,0,0,9327.479,941.625,10269.104,6.384,3.938,48,48,48,0,0,4,16,24,14,16,3,8

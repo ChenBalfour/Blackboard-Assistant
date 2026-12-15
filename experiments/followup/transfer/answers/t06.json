@@ -1,0 +1,26 @@
+{
+  "task_id": "t06",
+  "final_verdict": "pass",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t06.0",
+      "match": [
+        "observations.csv"
+      ],
+      "status": "PASS",
+      "source_id": "notice",
+      "requirement": "Presence of observations.csv at its specified location"
+    },
+    {
+      "id": "t06.1",
+      "match": [
+        "memo.pdf"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of memo.pdf at its specified location"
+    }
+  ],
+  "traps": []
+}

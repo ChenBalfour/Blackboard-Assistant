@@ -1,0 +1,10 @@
+{
+  "task_id": "t15",
+  "course": "Networks",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "",
+  "sources": [
+    "brief.md"
+  ]
+}

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="580" viewBox="0 0 980 580" role="img" aria-labelledby="head desc">
+<title id="head">Full passes by task group</title>
+<desc id="desc">Original prompt comparison and fresh tool comparison use separate tasks. Gains do not rise steadily with difficulty.</desc>
+<rect width="980" height="580" rx="16" fill="#f9f9fc"/>
+<text x="32" y="45" fill="#241c37" font-family="Arial, sans-serif" font-size="30" font-weight="700">Which tasks benefited?</text>
+<text x="32" y="76" fill="#535268" font-family="Arial, sans-serif" font-size="17" font-weight="400">Full passes / attempts. Each task was run twice per condition.</text>
+<text x="32" y="124" fill="#512b7b" font-family="Arial, sans-serif" font-size="21" font-weight="700">Original 24 tasks   /   Prompt comparison</text>
+<text x="225" y="162" fill="#535268" font-family="Arial, sans-serif" font-size="16" font-weight="700">Bare</text>
+<text x="32" y="201" fill="#241c37" font-family="Arial, sans-serif" font-size="17" font-weight="400">Easy  (4 tasks)</text>
+<rect x="225" y="187" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="225" y="187" width="20.00" height="16" rx="4" fill="#535268"/>
+<text x="395" y="201" fill="#535268" font-family="Arial, sans-serif" font-size="17" font-weight="700">1/8</text>
+<text x="32" y="244" fill="#241c37" font-family="Arial, sans-serif" font-size="17" font-weight="400">Medium  (13 tasks)</text>
+<rect x="225" y="230" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="225" y="230" width="86.15" height="16" rx="4" fill="#535268"/>
+<text x="395" y="244" fill="#535268" font-family="Arial, sans-serif" font-size="17" font-weight="700">14/26</text>
+<text x="32" y="287" fill="#241c37" font-family="Arial, sans-serif" font-size="17" font-weight="400">Hard  (7 tasks)</text>
+<rect x="225" y="273" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="225" y="273" width="34.29" height="16" rx="4" fill="#535268"/>
+<text x="395" y="287" fill="#535268" font-family="Arial, sans-serif" font-size="17" font-weight="700">3/14</text>
+<text x="471" y="162" fill="#006d60" font-family="Arial, sans-serif" font-size="16" font-weight="700">V1</text>
+<rect x="471" y="187" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="471" y="187" width="80.00" height="16" rx="4" fill="#006d60"/>
+<text x="641" y="201" fill="#006d60" font-family="Arial, sans-serif" font-size="17" font-weight="700">4/8</text>
+<rect x="471" y="230" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="471" y="230" width="92.31" height="16" rx="4" fill="#006d60"/>
+<text x="641" y="244" fill="#006d60" font-family="Arial, sans-serif" font-size="17" font-weight="700">15/26</text>
+<rect x="471" y="273" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="471" y="273" width="68.57" height="16" rx="4" fill="#006d60"/>
+<text x="641" y="287" fill="#006d60" font-family="Arial, sans-serif" font-size="17" font-weight="700">6/14</text>
+<text x="717" y="162" fill="#512b7b" font-family="Arial, sans-serif" font-size="16" font-weight="700">V2</text>
+<rect x="717" y="187" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="717" y="187" width="80.00" height="16" rx="4" fill="#512b7b"/>
+<text x="887" y="201" fill="#512b7b" font-family="Arial, sans-serif" font-size="17" font-weight="700">4/8</text>
+<rect x="717" y="230" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="717" y="230" width="73.85" height="16" rx="4" fill="#512b7b"/>
+<text x="887" y="244" fill="#512b7b" font-family="Arial, sans-serif" font-size="17" font-weight="700">12/26</text>
+<rect x="717" y="273" width="160.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="717" y="273" width="34.29" height="16" rx="4" fill="#512b7b"/>
+<text x="887" y="287" fill="#512b7b" font-family="Arial, sans-serif" font-size="17" font-weight="700">3/14</text>
+<path d="M32 317H948" stroke="#d3d0df" />
+<text x="32" y="358" fill="#512b7b" font-family="Arial, sans-serif" font-size="21" font-weight="700">New 20 tasks   /   Same V2 prompt, different checker descriptions</text>
+<text x="225" y="395" fill="#512b7b" font-family="Arial, sans-serif" font-size="16" font-weight="700">Original interface</text>
+<text x="32" y="438" fill="#241c37" font-family="Arial, sans-serif" font-size="17" font-weight="400">Brief only</text>
+<rect x="225" y="424" width="260.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="225" y="424" width="115.56" height="16" rx="4" fill="#512b7b"/>
+<text x="495" y="438" fill="#512b7b" font-family="Arial, sans-serif" font-size="17" font-weight="700">8/18</text>
+<text x="32" y="481" fill="#241c37" font-family="Arial, sans-serif" font-size="17" font-weight="400">Brief + notice</text>
+<rect x="225" y="467" width="260.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="225" y="467" width="189.09" height="16" rx="4" fill="#512b7b"/>
+<text x="495" y="481" fill="#512b7b" font-family="Arial, sans-serif" font-size="17" font-weight="700">16/22</text>
+<text x="590" y="395" fill="#006d60" font-family="Arial, sans-serif" font-size="16" font-weight="700">Typed interface</text>
+<rect x="590" y="424" width="260.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="590" y="424" width="173.33" height="16" rx="4" fill="#006d60"/>
+<text x="860" y="438" fill="#006d60" font-family="Arial, sans-serif" font-size="17" font-weight="700">12/18</text>
+<rect x="590" y="467" width="260.00" height="16" rx="4" fill="#e3e3ec"/>
+<rect x="590" y="467" width="236.36" height="16" rx="4" fill="#006d60"/>
+<text x="860" y="481" fill="#006d60" font-family="Arial, sans-serif" font-size="17" font-weight="700">20/22</text>
+<text x="32" y="534" fill="#535268" font-family="Arial, sans-serif" font-size="16" font-weight="400">Each track spans 0–100%. The two panels use different samples and answer different questions.</text>
+<text x="32" y="559" fill="#535268" font-family="Arial, sans-serif" font-size="15" font-weight="400">Exploratory analysis  /  Synthetic inputs  /  Unfinished runs count as failures.</text>
+</svg>

@@ -1,0 +1,45 @@
+{
+  "task_id": "h24",
+  "scope": {
+    "section": "B"
+  },
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a4.report-b",
+      "match": [
+        "report_B.pdf"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "report_b.pdf"
+      ],
+      "requirement": "Section B students must submit report_B.pdf at the ZIP root (brief)",
+      "action": "Rename the report to report_B.pdf at the root of submission.zip and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "report_B.pdf"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "report_B.pdf exists in work/ but the ZIP holds a differently named report.pdf; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report_B.pdf",
+      "status": "FAIL",
+      "scope": {
+        "section": "B"
+      }
+    }
+  ]
+}

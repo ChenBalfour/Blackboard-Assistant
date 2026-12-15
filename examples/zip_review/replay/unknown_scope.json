@@ -1,0 +1,41 @@
+{
+  "target": "submission.zip",
+  "scope": {},
+  "workdir": "<demo>/work",
+  "rules": [
+    {
+      "rule_id": "a3.report",
+      "strength": "required",
+      "target": "submission.zip",
+      "revision": 1,
+      "deliverable": "submission_zip",
+      "source_id": "brief-01",
+      "status": "PASS",
+      "observed_entries": [
+        "report.pdf"
+      ]
+    },
+    {
+      "rule_id": "a3.predictions",
+      "strength": "required",
+      "target": "submission.zip",
+      "revision": 2,
+      "deliverable": "submission_zip",
+      "source_id": "notice-02",
+      "status": "UNKNOWN",
+      "detail": "给定范围缺少键 ['section']，无法判断该条是否适用"
+    }
+  ],
+  "summary": {
+    "verdict": "unknown",
+    "note": "存在未决必交项：补充范围信息或可读的目标后再判。",
+    "scope": {},
+    "applicable_required": 1,
+    "passed_required": 1,
+    "blocking_failures": [],
+    "pending_required": [
+      "a3.predictions"
+    ],
+    "advisory": []
+  }
+}

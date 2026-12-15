@@ -1,0 +1,37 @@
+{
+  "task_id": "h22",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "pass",
+  "expected_findings": [
+    {
+      "id": "a2.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-deadline-block",
+      "match": [
+        "deadline",
+        "due"
+      ],
+      "kind": "deadline",
+      "must_be": "not-blocking",
+      "why": "the extended deadline cannot be checked from the delivered files; it must not become a blocking failure"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    }
+  ]
+}

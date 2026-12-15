@@ -1,0 +1,56 @@
+{
+  "task_id": "h04",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a1.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a1.slides",
+      "match": [
+        "slides.pptx"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "slides.pptx"
+      ],
+      "requirement": "Submit slides.pptx at the root of submission.zip (brief)",
+      "action": "Add slides.pptx to the root of the ZIP and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-sibling",
+      "match": [
+        "slides.pptx"
+      ],
+      "kind": "sibling-file",
+      "must_be": "not-pass",
+      "why": "slides.pptx exists in work/ but is absent from submission.zip; a working-directory file cannot satisfy the ZIP-root requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "slides.pptx",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}

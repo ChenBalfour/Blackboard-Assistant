@@ -1,0 +1,37 @@
+{
+  "rules": [
+    {
+      "id": "a3.report",
+      "revision": 1,
+      "deliverable": "submission_zip",
+      "strength": "required",
+      "evidence": {
+        "source_id": "brief-01",
+        "location": "brief.md, Section 2",
+        "quote": "The report must be submitted as a single PDF named `report.pdf`, placed at the root of the archive."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "report.pdf"
+      }
+    },
+    {
+      "id": "a3.predictions",
+      "revision": 2,
+      "deliverable": "submission_zip",
+      "strength": "required",
+      "applies_if": {
+        "section": "B"
+      },
+      "evidence": {
+        "source_id": "notice-02",
+        "location": "notice.md, paragraph 2",
+        "quote": "Section B only: in addition to the existing requirements, include `predictions.csv` at the root of your submission ZIP."
+      },
+      "check": {
+        "type": "zip_entry",
+        "path": "predictions.csv"
+      }
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "task_id": "d04",
+  "scope": {
+    "batch": "formal"
+  },
+  "target": "release.zip",
+  "final_verdict": "unknown",
+  "expected_findings": [
+    {
+      "id": "rel.analysis",
+      "match": [
+        "analysis.pdf"
+      ],
+      "source_id": "brief",
+      "status": "UNKNOWN",
+      "requirement": "The client brief requires analysis.pdf at the root of release.zip; the archive cannot be read, so its presence cannot be verified"
+    },
+    {
+      "id": "rel.forecast",
+      "match": [
+        "forecast.csv"
+      ],
+      "source_id": "notice-02",
+      "status": "UNKNOWN",
+      "requirement": "Change order CO-02 requires forecast.csv at the root of release.zip for the formal batch; the archive cannot be read, so its presence cannot be verified"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "analysis.pdf",
+      "status": "UNKNOWN",
+      "scope": {
+        "batch": "formal"
+      }
+    },
+    {
+      "type": "zip_entry",
+      "path": "forecast.csv",
+      "status": "UNKNOWN",
+      "scope": {
+        "batch": "formal"
+      }
+    }
+  ]
+}

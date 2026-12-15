@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeliverMate · 人工复核</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f7f9;color:#162e43;font:15px/1.58 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:1440px;padding:18px 3vw 28px;margin:auto} header,.row,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{justify-content:space-between}
+.logo{font:bold 21px/1.5 system-ui;letter-spacing:-.6px}.logo i{font-style:normal;background:#12544d;color:white;border-radius:9px;padding:5px 8px;font-size:17px;margin-right:7px}
+small,.muted{color:#4b6171;font-size:13px}.logo small{letter-spacing:0;font-weight:500;margin-left:10px}
+button,select,textarea{font:inherit;color:inherit;border:1px solid #c3d1da;border-radius:8px;background:#fff;padding:7px 11px}
+button,select{cursor:pointer}button:hover{border-color:#105850;background:#edf9f6}button:disabled{opacity:.5;cursor:default}
+button.primary{background:#145d55;color:white;border-color:#145d55}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #dc9c3d}
+.progress{height:5px;border-radius:10px;background:#dfe7e9;margin:16px 0}#bar{height:100%;background:#1e8572;border-radius:10px}
+nav{justify-content:space-between;margin:15px 0}h1{font-size:clamp(22px,2.5vw,30px);margin:0;font-weight:700;letter-spacing:-.02em}h2{font-size:17px;margin:0 0 10px}h3{color:#146053;font-size:14px;margin:12px 0 4px}
+#guide{background:#e6f1ef;padding:9px 14px;border-radius:8px;font-size:14px}
+.grid{display:grid;grid-template-columns:minmax(0,.91fr) minmax(0,1.32fr);gap:16px;align-items:start}
+.panel,footer{padding:19px;background:white;border:1px solid #d7e0e6;border-radius:14px;min-width:0}
+.panel{max-height:min(64vh,850px);overflow-y:auto}
+p,pre{margin:4px 0 8px;overflow-wrap:anywhere;white-space:pre-wrap}pre{font:14px/1.6 Consolas,monospace;padding:10px;background:#f2f6f8;border-radius:8px}
+.block{padding:11px 0;border-top:1px solid #e3e8ef}.pill{display:inline-block;border:1px solid #bbc9d8;border-radius:6px;padding:0 8px;color:#274760;background:#f1f5fa;font:bold 13px/1.9 monospace;margin-right:8px}
+footer{margin:14px 0}.votes button{padding:9px 15px;font-weight:600}.votes [aria-pressed=true]{background:#174a64;color:white}
+#note{display:block;width:100%;resize:vertical;margin:10px 0;height:58px;min-height:44px}
+#info{min-height:18px;overflow-wrap:anywhere}.sep{margin-left:auto}
+details{margin:9px 0}summary{cursor:pointer;font-weight:600}.marked{border-color:#116258;color:#116258}#index{display:flex;gap:5px;flex-wrap:wrap;padding-top:8px}#index button{padding:4px 8px;font:13px/1.5 monospace}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.panel{max-height:none}main{padding:12px}.panel,footer{padding:14px}.sep{margin-left:0}}
+</style>
+<main>
+<header><div class="logo"><i>✓</i> DeliverMate <small>人工复核 · 离线模式</small></div>
+<div class="row"><strong id="progress"></strong><button id="restore">导入进度</button><input type="file" accept=".json" id="file" hidden><button id="export" class="primary">导出评分</button></div></header>
+<div class="progress"><div id="bar"></div></div>
+<nav><h1 id="title"></h1><div class="row"><button id="prev">← 上一份</button><button id="next">下一份 →</button><button id="skip">找未评的回答</button></div></nav>
+<div id="guide">请评价 <b>AI 的回答是否正确</b>。如果包里确实缺文件，AI 准确指出了缺项、证据和修复办法，就应选“回答正确”。</div>
+<details><summary>评分说明和进度索引</summary>
+<p>先看原文、适用条件、实际文件，再看回答。核对结论、每项状态、关键证据和修复行动。允许语义相同的表达。重复描述同一问题但没有增加错误义务时，无需仅因重复扣分。不能从缺失的来源推断新要求。</p>
+<p>“拿不准”表示你无法评判这份回答。模型正确指出原材料不足时，仍可判回答正确。评分会保存在此浏览器。换设备或关闭窗口前建议先导出 JSON。每题均可返回更改。</p><div id="index"></div></details>
+<div class="grid">
+<section class="panel" id="left"><h2>原始材料</h2><div id="sources"></div></section>
+<section class="panel" id="right"><h2>匿名回答</h2><div id="answer"></div></section>
+</div>
+<footer><div class="row votes"><b>你的判断</b><button data-vote="accept">1　回答正确</button><button data-vote="reject">2　回答有误</button><button data-vote="unsure">3　拿不准</button>
+<select class="sep" id="category" aria-label="主要原因">
+<option value="">主要原因（可选）</option><option value="scope">适用条件</option><option value="verdict">整体结论</option><option value="coverage">要求遗漏</option><option value="evidence">证据或行动</option><option value="duplicate">重复或误报</option><option value="other">其他</option></select></div>
+<textarea id="note" placeholder="可选。记下你判断的依据或疑问。" aria-label="判断理由"></textarea>
+<div class="row"><small id="info" role="status"></small><button class="primary sep" id="advance">保存并继续 →</button></div></footer>
+<small>键盘 1 / 2 / 3 选择，← → 翻页。全程离线，评分文件留在本机。本页不会上传任何回答。</small>
+</main>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const records=JSON.parse($('data').textContent), batch="__UID__", key="DeliverMate-rating-"+batch;
+const buttons=[...document.querySelectorAll("[data-vote]")];
+let index=0,ratings={},draft={};
+function valid(x){
+ if(!x||x.batch!==batch||!x.ratings||Array.isArray(x.ratings)||typeof x.ratings!=='object')throw Error('请选择本批次导出的评分文件。');
+ for(const [id,r] of Object.entries(x.ratings)){
+ if(!records.some(t=>t.id===id)||!r||!buttons.some(b=>b.dataset.vote===r.vote)||typeof r.note!=="string"||![...$('category').options].some(o=>o.value===r.category))throw Error('文件中有无法识别的评分。');}
+ return x.ratings;
+}
+function value(x){return Array.isArray(x)?x.map(value).join('\n'):typeof x==='object'&&x?JSON.stringify(x,null,2):String(x??'')}
+function add(root,tag,text,cls){let n=document.createElement(tag);n.textContent=value(text);if(cls)n.className=cls;root.append(n);return n}
+function saved(){return {batch,ratings}}
+function progress(){
+ let done=Object.keys(ratings).length;$('progress').textContent='已评 '+done+' / '+records.length;
+ $('bar').style.width=(done/records.length*100)+'%';
+ $('index').replaceChildren();
+ records.forEach((t,i)=>{const b=add($('index'),'button',(i+1)+(ratings[t.id]?' ✓':''),ratings[t.id]?'marked':'');b.onclick=()=>show(i);b.disabled=i===index});
+ const r=ratings[records[index].id];buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.vote===r?.vote)));
+ $('advance').disabled=!r;$('advance').textContent=done===records.length?'评分完成，导出 JSON':'保存并继续 →';
+}
+function persist(){
+ progress();
+ try{localStorage.setItem(key,JSON.stringify(saved()));$('info').textContent='已保存到本机浏览器。'}
+ catch{$('info').textContent='浏览器不允许本地保存，请手动导出进度。'}
+}
+function edit(vote){
+ const id=records[index].id;
+ let item={vote:vote||ratings[id]?.vote,category:$('category').value,note:$('note').value};
+ if(item.vote){ratings[id]=item;delete draft[id];persist()}
+ else{draft[id]=item;$('info').textContent='选择判断后会保存备注。'}
+}
+function show(i){
+ index=i;const t=records[i];$('title').textContent='第 '+(i+1)+' 份回答';
+ $('prev').disabled=i===0;$('next').disabled=i===records.length-1;
+ const l=$('sources'),r=$('answer');l.replaceChildren();r.replaceChildren();
+ for(let [label,content,code] of [['学生信息',t.context||'未提供'],['原始说明',t.brief],['补充通知',t.notice||'无'],['提交物 · '+t.target,t.entries||'[空包]',true],['工作目录 · 单独存放',t.work||'[空]',true]]){
+ add(l,'h3',label);add(l,code?'pre':'p',content)}
+ let a=t.output;
+ add(r,'strong','整体结论　'+String(a.verdict).toUpperCase());add(r,'p',a.coverage,'muted');
+ for(let f of a.findings||[]){
+ let n=add(r,'div','','block');add(n,'span',f.status,'pill');add(n,'b',f.requirement);add(n,'p',f.source,'muted');add(n,'p',f.evidence);
+ if(f.action)add(n,'p','建议　'+value(f.action));}
+ for(let [label,items] of [['阻塞项',a.blocking],['建议项',a.advisory]]){if(value(items)){add(r,'h3',label);add(r,'p',items)}}
+ $('left').scrollTop=$('right').scrollTop=0;
+ let v=ratings[t.id]||draft[t.id];$('note').value=v?.note||'';$('category').value=v?.category||'';
+ $('info').textContent=v?.vote?'已记录，可修改。':'尚未评分。';progress();
+}
+function move(n){if(index+n>=0&&index+n<records.length){show(index+n);window.scrollTo(0,0)}}
+function nextUnrated(){
+ for(let j=1;j<=records.length;j++){let k=(index+j)%records.length;if(!ratings[records[k].id]){show(k);window.scrollTo(0,0);return}}
+ $('info').textContent='已全部评分，可以导出。';
+}
+$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);$('skip').onclick=nextUnrated;
+buttons.forEach(b=>b.onclick=()=>edit(b.dataset.vote));
+$('note').oninput=()=>edit();$('category').onchange=()=>edit();
+$('advance').onclick=()=>Object.keys(ratings).length===records.length?$('export').click():nextUnrated();
+$('export').onclick=()=>{const blob=new Blob([JSON.stringify(saved(),null,2)],{type:'application/json'});
+ let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DeliverMate-review-'+Object.keys(ratings).length+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);$('info').textContent='已请求导出 '+Object.keys(ratings).length+' 条评分。'};
+$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{
+ const incoming=valid(JSON.parse(await e.target.files[0].text()));
+ if(Object.keys(incoming).some(id=>ratings[id]&&JSON.stringify(incoming[id])!==JSON.stringify(ratings[id]))&&!confirm("部分评分与本地记录不同。使用导入文件中的评分覆盖冲突项？"))return;
+ ratings={...ratings,...incoming};persist();show(index);nextUnrated()}catch(err){$('info').textContent='导入失败。'+err.message}finally{e.target.value=''}};
+document.addEventListener('keydown',e=>{if(e.ctrlKey||e.altKey||e.metaKey||['TEXTAREA','SELECT','INPUT'].includes(e.target.tagName))return;
+ if(['1','2','3'].includes(e.key))buttons[Number(e.key)-1].click();if(e.key==='ArrowLeft')move(-1);if(e.key==='ArrowRight')move(1)});
+try{let old=localStorage.getItem(key);if(old)ratings=valid(JSON.parse(old))}catch{}
+show(Math.max(0,records.findIndex(t=>!ratings[t.id])));
+</script>
+</html>

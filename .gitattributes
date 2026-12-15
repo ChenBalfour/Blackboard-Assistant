@@ -3,3 +3,5 @@
 pilot/fixture/** -text
 pilot/v1/** -text
 pilot/v2/** -text
+*.zip -text
+experiments/followup/transfer/** -text

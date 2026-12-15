@@ -1,0 +1,26 @@
+{
+  "task_id": "t04",
+  "final_verdict": "unknown",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t04.0",
+      "match": [
+        "ideas.md"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of ideas.md at its specified location"
+    },
+    {
+      "id": "t04.1",
+      "match": [
+        "review.txt"
+      ],
+      "status": "UNKNOWN",
+      "source_id": "notice",
+      "requirement": "Presence of review.txt at its specified location"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,17 @@
+{
+  "task_id": "t17",
+  "final_verdict": "pass",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t17.0",
+      "match": [
+        "environment.yml"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of environment.yml at its specified location"
+    }
+  ],
+  "traps": []
+}

@@ -1,0 +1,5 @@
+# Exploratory extension after the transfer comparison
+
+The schema comparison was complete before this decision (3,836,813 tokens consumed including development and replay). Hold the typed schema fixed for the same 20 cases. Add two repeats of the original bare and V1 prompts to compare to the existing V3-A rows (V2 prompt with typed tool schema). Reuse the earlier V3-A results, including failures. Do not change those outputs, the dataset, or the scoring policy. This is an exploratory comparison across batches. Use the same requested model, 20 steps and completion limit. The scheduler retains its shared hard budget and stops before dispatch if a conservative token reservation cannot be funded.
+
+Compare strict success, error labels, first-request prompt differences on matched inputs, and total token usage separately. This is a check of the remaining contribution of prompt text when the tool already exposes the rule format. Small paired differences should not be taken as proof of equivalence.

@@ -1,0 +1,31 @@
+{
+  "task_id": "t10",
+  "final_verdict": "fail",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t10.0",
+      "match": [
+        "sites.geojson"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of sites.geojson at its specified location"
+    },
+    {
+      "id": "t10.1",
+      "match": [
+        "permit.pdf"
+      ],
+      "status": "FAIL",
+      "source_id": "brief",
+      "requirement": "Presence of permit.pdf at its specified location",
+      "required_evidence": [
+        "missing",
+        "permit.pdf"
+      ],
+      "action": "Add permit.pdf at the requested location."
+    }
+  ],
+  "traps": []
+}

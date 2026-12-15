@@ -1,0 +1,81 @@
+task,condition,repeat,success,kind,judge,tokens
+t03,skill-v2,1,1,model,1,669
+t17,v3a,0,1,model,1,565
+t01,skill-v2,1,0,no answer,0,0
+t01,v3a,1,0,model,1,726
+t04,skill-v2,0,1,model,1,716
+t09,v3a,1,1,model,1,644
+t11,v3a,0,1,model,1,711
+t15,v3a,1,0,model,1,744
+t15,skill-v2,0,0,no answer,0,0
+t13,v3a,1,1,model,1,796
+t17,skill-v2,0,0,no answer,0,0
+t14,v3a,0,1,model,1,731
+t10,skill-v2,0,0,no answer,0,0
+t11,skill-v2,0,1,model,1,606
+t12,skill-v2,1,1,model,1,666
+t16,skill-v2,1,1,model,1,614
+t13,v3a,0,1,model,1,790
+t15,v3a,0,1,model,1,727
+t03,skill-v2,0,1,model,1,716
+t19,v3a,1,1,model,1,776
+t13,skill-v2,0,1,model,1,826
+t18,skill-v2,0,0,model,0,571
+t09,v3a,0,1,model,1,591
+t07,skill-v2,0,1,model,1,566
+t20,skill-v2,0,0,model,0,753
+t12,skill-v2,0,1,model,1,665
+t16,skill-v2,0,1,model,1,570
+t02,skill-v2,1,0,model,0,669
+t20,v3a,1,1,model,1,806
+t06,v3a,0,1,model,1,781
+t08,skill-v2,1,1,model,0,656
+t12,v3a,1,1,model,1,766
+t16,v3a,1,1,model,1,526
+t10,v3a,0,1,model,1,691
+t04,skill-v2,1,1,model,1,699
+t01,v3a,0,0,model,1,749
+t05,skill-v2,1,1,model,1,765
+t08,skill-v2,0,1,model,1,675
+t19,v3a,0,1,model,1,848
+t20,skill-v2,1,0,no answer,0,0
+t07,skill-v2,1,1,model,1,592
+t14,skill-v2,0,1,model,1,769
+t06,skill-v2,1,1,model,1,749
+t19,skill-v2,1,1,model,1,722
+t05,v3a,0,1,model,1,744
+t14,skill-v2,1,0,no answer,0,0
+t11,v3a,1,1,model,1,696
+t03,v3a,0,1,model,1,735
+t12,v3a,0,1,model,1,760
+t11,skill-v2,1,0,no answer,0,0
+t20,v3a,0,1,model,1,792
+t06,skill-v2,0,1,model,1,708
+t04,v3a,1,1,model,1,752
+t17,skill-v2,1,1,model,1,570
+t10,skill-v2,1,0,no answer,0,0
+t08,v3a,1,1,model,1,685
+t03,v3a,1,1,model,1,775
+t18,v3a,0,0,model,0,659
+t02,v3a,1,0,model,0,658
+t07,v3a,0,1,model,1,668
+t19,skill-v2,0,1,model,1,769
+t05,skill-v2,0,0,no answer,0,0
+t18,v3a,1,0,model,0,628
+t02,skill-v2,0,0,model,0,605
+t13,skill-v2,1,0,model,0,826
+t15,skill-v2,1,1,model,1,664
+t07,v3a,1,0,model,1,659
+t09,skill-v2,0,1,model,1,623
+t08,v3a,0,1,model,1,675
+t02,v3a,0,0,model,0,730
+t05,v3a,1,1,model,1,858
+t01,skill-v2,0,0,model,1,762
+t16,v3a,0,1,model,1,567
+t10,v3a,1,1,model,1,761
+t04,v3a,0,1,model,1,709
+t09,skill-v2,1,1,model,1,620
+t18,skill-v2,1,0,no answer,0,0
+t14,v3a,1,1,model,1,664
+t17,v3a,1,1,model,1,630
+t06,v3a,1,1,model,1,742

@@ -1,0 +1,47 @@
+{
+  "target": "fixed.zip",
+  "scope": {
+    "section": "B"
+  },
+  "workdir": "<demo>/work",
+  "rules": [
+    {
+      "rule_id": "a3.report",
+      "strength": "required",
+      "target": "fixed.zip",
+      "revision": 1,
+      "deliverable": "submission_zip",
+      "source_id": "brief-01",
+      "status": "PASS",
+      "observed_entries": [
+        "predictions.csv",
+        "report.pdf"
+      ]
+    },
+    {
+      "rule_id": "a3.predictions",
+      "strength": "required",
+      "target": "fixed.zip",
+      "revision": 2,
+      "deliverable": "submission_zip",
+      "source_id": "notice-02",
+      "status": "PASS",
+      "observed_entries": [
+        "predictions.csv",
+        "report.pdf"
+      ]
+    }
+  ],
+  "summary": {
+    "verdict": "pass",
+    "note": "本次检查范围内通过；清单覆盖之外的要求不在本结论内。",
+    "scope": {
+      "section": "B"
+    },
+    "applicable_required": 2,
+    "passed_required": 2,
+    "blocking_failures": [],
+    "pending_required": [],
+    "advisory": []
+  }
+}

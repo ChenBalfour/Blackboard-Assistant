@@ -1,0 +1,11 @@
+{
+  "task_id": "t03",
+  "course": "Speech systems",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "Your track is lab.",
+  "sources": [
+    "brief.md",
+    "notice.md"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "task_id": "t02",
+  "course": "Map design",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "",
+  "sources": [
+    "brief.md",
+    "notice.md"
+  ]
+}

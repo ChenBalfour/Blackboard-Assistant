@@ -1,0 +1,26 @@
+{
+  "task_id": "t13",
+  "final_verdict": "unknown",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t13.0",
+      "match": [
+        "guide.md"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of guide.md at its specified location"
+    },
+    {
+      "id": "t13.1",
+      "match": [
+        "appendix.pdf"
+      ],
+      "status": "UNKNOWN",
+      "source_id": "notice",
+      "requirement": "Presence of appendix.pdf at its specified location"
+    }
+  ],
+  "traps": []
+}

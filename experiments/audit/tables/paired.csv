@@ -1,0 +1,4 @@
+reference,alternative,tasks,delta_pp,lower_pp,upper_pp,better,tied,worse
+bare,skill-v1,24,14.58,-2.08,31.25,9,11,4
+skill-v1,skill-v2,24,-12.5,-31.25,4.17,4,13,7
+bare,skill-v2,24,2.08,-14.58,18.75,6,13,5

@@ -1,0 +1,11 @@
+{
+  "task_id": "t11",
+  "course": "Sampling",
+  "assignment": "course project",
+  "target": "project.zip",
+  "student_context": "You are submitting as an individual.",
+  "sources": [
+    "brief.md",
+    "notice.md"
+  ]
+}

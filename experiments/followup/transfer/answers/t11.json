@@ -1,0 +1,17 @@
+{
+  "task_id": "t11",
+  "final_verdict": "pass",
+  "target": "project.zip",
+  "expected_findings": [
+    {
+      "id": "t11.0",
+      "match": [
+        "sample.csv"
+      ],
+      "status": "PASS",
+      "source_id": "brief",
+      "requirement": "Presence of sample.csv at its specified location"
+    }
+  ],
+  "traps": []
+}

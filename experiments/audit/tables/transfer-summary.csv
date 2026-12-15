@@ -1,0 +1,3 @@
+condition,n,successes,success_rate,correct_verdict,parsed,incorrect_clearance,incorrect_rejection,exhausted,mean_prompt,mean_completion,mean_tokens,mean_seconds,mean_steps,checker_runs,first_valid,checker_calls,rule_errors,repeated_requests,cache_hits,fail_successes,fail_count,pass_successes,pass_count,unknown_successes,unknown_count
+skill-v2,40,24,0.6,26,30,0,2,10,31185.625,1887.925,33073.55,14.088,10.45,39,0,288,229,71,0,9,16,10,16,5,8
+v3a,40,32,0.8,36,40,0,2,0,9594.075,887.35,10481.425,6.414,4.275,40,38,44,2,0,0,12,16,14,16,6,8

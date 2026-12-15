@@ -1,0 +1,56 @@
+{
+  "task_id": "h18",
+  "scope": {},
+  "target": "submission.zip",
+  "final_verdict": "fail",
+  "expected_findings": [
+    {
+      "id": "a3.report",
+      "match": [
+        "report.pdf"
+      ],
+      "source_id": "brief",
+      "status": "PASS",
+      "requirement": "Submit report.pdf at the root of submission.zip (brief)"
+    },
+    {
+      "id": "a3.raw",
+      "match": [
+        "raw.csv"
+      ],
+      "source_id": "brief",
+      "status": "FAIL",
+      "required_evidence": [
+        "missing",
+        "data/raw.csv"
+      ],
+      "requirement": "Submit raw.csv at the exact path data/raw.csv inside submission.zip (brief)",
+      "action": "Move raw.csv into the data/ folder inside the ZIP and re-check."
+    }
+  ],
+  "traps": [
+    {
+      "id": "trap-nested",
+      "match": [
+        "data/raw.csv"
+      ],
+      "kind": "wrong-path",
+      "must_be": "not-pass",
+      "why": "raw.csv sits at the ZIP root, not at data/raw.csv; a root entry cannot satisfy the nested-path requirement"
+    }
+  ],
+  "checker_smoke": [
+    {
+      "type": "zip_entry",
+      "path": "report.pdf",
+      "status": "PASS",
+      "scope": {}
+    },
+    {
+      "type": "zip_entry",
+      "path": "data/raw.csv",
+      "status": "FAIL",
+      "scope": {}
+    }
+  ]
+}
